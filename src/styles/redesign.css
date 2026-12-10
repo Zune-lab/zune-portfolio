@@ -1,0 +1,26 @@
+/* Giao diện mới, chỉ áp cho skin mặc định `zune` (các skin khác giữ nguyên). */
+:root[data-skin='zune'][data-theme='dark'][data-skin] {
+  --bg: #12160f; --panel: #1b2116; --inset: #161b12; --line: #333c2a;
+  --text: #f4f3f1; --text-dim: #a4a895;
+  --amber: #cdf53a; --amber-dim: #a8c93a; --on-amber: #12160f; --glow: #cdf53a;
+}
+:root[data-skin='zune'][data-theme='light'][data-skin] {
+  --bg: #f4f3f1; --panel: #ffffff; --inset: #eae9e4; --line: #d5d6cb;
+  --text: #20261a; --text-dim: #5c6152;
+  --amber: #4a6200; --amber-dim: #4a6200; --on-amber: #f4f3f1;
+}
+:root[data-skin='zune'] .sec-head { display: block; margin-bottom: 48px; border-top: 2px solid var(--line); padding-top: 20px; }
+:root[data-skin='zune'] .sec-head > span { display: none; }
+:root[data-skin='zune'] .sec-head > :is(h1, h2) {
+  font: 900 clamp(34px, 8vw, 96px)/0.95 Anybody, var(--f-mono);
+  font-stretch: 130%; text-transform: uppercase; overflow-wrap: anywhere;
+}
+:root[data-skin='zune'] .sec-head .sh-type { width: auto; max-width: 100%; white-space: normal; animation: none; border: 0; }
+:root[data-skin='zune'] main .bg-panel.rounded-lg,
+:root[data-skin='zune'] main .rounded-lg.border { border-radius: 20px; }
+
+.ticker { overflow: hidden; white-space: nowrap; background: var(--amber); color: var(--on-amber); padding: 14px 0; }
+.ticker > div { display: inline-block; animation: ticker 28s linear infinite; font: 900 22px Anybody, var(--f-mono); font-stretch: 130%; text-transform: uppercase; }
+.ticker span { margin-right: 48px; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker > div { animation: none; } }

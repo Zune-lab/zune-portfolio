@@ -15,7 +15,7 @@ import Alive from './components/layout/Alive/Alive.jsx';
 import { pageOfView, titleOf, topOf, viewFromLocation } from './config/pages.js';
 import { pathOf } from './lib/paths.js';
 import { storageSet } from './lib/storage.js';
-import { storageKey } from './config/site.js';
+import { site, storageKey } from './config/site.js';
 import { canHover, prefersReducedMotion } from './lib/env.js';
 import { timeOfDay } from './lib/siteTime.js';
 import { pausableInterval } from './lib/timers.js';
@@ -283,6 +283,15 @@ export default function App() {
       ) : (
         <>
           <Hero />
+          <div className="ticker" aria-hidden="true">
+            <div>
+              {Array.from({ length: 4 }, () => site.content.phrases)
+                .flat()
+                .map((p, i) => (
+                  <span key={i}>{p}</span>
+                ))}
+            </div>
+          </div>
           <TerminalSection onNavigate={handleNavigate} />
           <FeaturedProjects onNavigate={handleNavigate} />
           <AboutTeaser onNavigate={handleNavigate} />
