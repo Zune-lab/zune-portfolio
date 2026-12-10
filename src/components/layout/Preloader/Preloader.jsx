@@ -10,7 +10,7 @@ export default function Preloader() {
     let cancelled = false;
     const timers = [];
     const wait = (ms) => new Promise((resolve) => timers.push(setTimeout(resolve, ms)));
-    const minDelay = wait(900);
+    const minDelay = wait(1400);
     let onLoad = null;
     const pageLoad = new Promise((resolve) => {
       if (document.readyState === 'complete') resolve();
@@ -39,16 +39,13 @@ export default function Preloader() {
   return (
     <div
       id="preloader"
+      onClick={() => setRemoved(true)}
       className={`fixed inset-0 z-[999] bg-bg flex flex-col items-center justify-center gap-[22px] ${
         hidden ? 'hide' : ''
       }`}
     >
-      <div className="relative w-[72px] h-[72px]">
-        {Array.from({ length: 9 }).map((_, i) => (
-          <div key={i} className="banter-loader__box" />
-        ))}
-      </div>
-      <span className="font-mono text-[13px] text-dim">booting {site.handle} …</span>
+      <div className="intro-bar" aria-hidden="true">{site.name}</div>
+      <span className="sr-only">Loading {site.handle}</span>
     </div>
   );
 }

@@ -13,6 +13,28 @@ Distilled in new wording from the sources listed at the end. The user's own word
 - If material is missing (photos, projects, facts), ask once. Never invent numbers, quotes or logos.
 - Redesign: show the direction and a hero first, wait for approval. Keep features, content and routes.
 
+## Colour (the user's default)
+- Default palette for every design: **yellow + black + one pop colour**. Change it only when the user asks.
+- Split by area, about 60-30-10: dominant (black in dark, yellow in light), secondary (panels, text), pop (main button, ticker).
+- Current tokens. Dark: bg #0e0e0e, yellow #ffd400, pop #4de1ff. Light: bg #ffd400, ink #0e0e0e, links #1d2fbf.
+- A pop colour must contrast with what it sits on: cyan works on black, not on yellow.
+- Check every text/background pair (4.5:1) before shipping.
+
+## Reference sites (checked 2026-12-10; use for ideas, check the licence before copying)
+- prompt-motion.com: motion videos made with Claude, each with its prompt. Good for intros.
+- itshover.com: React icons that animate on hover (needs `motion`).
+- motion-primitives.com: small Motion + Tailwind pieces (text effects, dock, magnetic, morphing dialog).
+- ui.watermelon.sh: MIT shadcn registry (components, blocks, templates).
+- kokonutui.com: shadcn + Motion; buttons with real feedback (hold or slide to confirm).
+- bencho.dev: drag, press and swipe micro-interactions with sound (keep sound off by default).
+- Others: React Bits, Magic UI, Aceternity (showpieces); Animate UI (everyday controls).
+
+## Motion and intros
+- Intro: one object that keeps changing shape, no cuts, under 2 s, click to skip.
+- No bouncy easing, particles, glows or 3D spins.
+- One showpiece effect per page; icons move only on hover or press.
+- Porting from a library: take the idea first; add a dependency only if CSS cannot do it.
+
 ## 2. Avoid defaults
 Purple-blue gradients, glows, gradient text, emoji as icons, small tracked ALL-CAPS eyebrow labels, rows of identical cards, one italic accent word in a headline, fake metrics.
 Test: if swapping in another name leaves the page just as fitting, it is a template. Push further.

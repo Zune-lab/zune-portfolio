@@ -1,26 +1,42 @@
-/* Giao diện mới, chỉ áp cho skin mặc định `zune` (các skin khác giữ nguyên). */
+/* Giao diện vàng + đen, chỉ áp cho skin mặc định `zune` (skin khác giữ nguyên). */
 :root[data-skin='zune'][data-theme='dark'][data-skin] {
-  --bg: #12160f; --panel: #1b2116; --inset: #161b12; --line: #333c2a;
-  --text: #f4f3f1; --text-dim: #a4a895;
-  --amber: #cdf53a; --amber-dim: #a8c93a; --on-amber: #12160f; --glow: #cdf53a;
+  --bg: #0e0e0e; --panel: #1a1a1a; --inset: #141414; --line: #38352a;
+  --text: #fff8d6; --text-dim: #bab49a;
+  --amber: #ffd400; --amber-dim: #d9b500; --on-amber: #0e0e0e; --glow: #ffd400;
+  --pop: #4de1ff; --on-pop: #0e0e0e;
 }
 :root[data-skin='zune'][data-theme='light'][data-skin] {
-  --bg: #f4f3f1; --panel: #ffffff; --inset: #eae9e4; --line: #d5d6cb;
-  --text: #20261a; --text-dim: #5c6152;
-  --amber: #4a6200; --amber-dim: #4a6200; --on-amber: #f4f3f1;
+  --bg: #ffd400; --panel: #fff3b0; --inset: #ffe14d; --line: #0e0e0e;
+  --text: #0e0e0e; --text-dim: #3d3500;
+  --amber: #1d2fbf; --amber-dim: #1d2fbf; --on-amber: #ffffff; --glow: #1d2fbf;
+  --pop: #0e0e0e; --on-pop: #ffd400;
 }
-:root[data-skin='zune'] .sec-head { display: block; margin-bottom: 48px; border-top: 2px solid var(--line); padding-top: 20px; }
-:root[data-skin='zune'] .sec-head > span { display: none; }
-:root[data-skin='zune'] .sec-head > :is(h1, h2) {
-  font: 900 clamp(34px, 8vw, 96px)/0.95 Anybody, var(--f-mono);
-  font-stretch: 130%; text-transform: uppercase; overflow-wrap: anywhere;
-}
-:root[data-skin='zune'] .sec-head .sh-type { width: auto; max-width: 100%; white-space: normal; animation: none; border: 0; }
-:root[data-skin='zune'] main .bg-panel.rounded-lg,
-:root[data-skin='zune'] main .rounded-lg.border { border-radius: 20px; }
+:root[data-skin='zune'] { --display: 'Bricolage Grotesque', var(--font-sans); }
+:root[data-skin='zune'] main p { font-family: var(--font-sans); line-height: 1.65; }
+:root[data-skin='zune'] main :is(h1, h2, h3) { font-family: var(--display); letter-spacing: -0.02em; text-wrap: balance; }
 
-.ticker { overflow: hidden; white-space: nowrap; background: var(--amber); color: var(--on-amber); padding: 14px 0; }
-.ticker > div { display: inline-block; animation: ticker 28s linear infinite; font: 900 22px Anybody, var(--f-mono); font-stretch: 130%; text-transform: uppercase; }
-.ticker span { margin-right: 48px; }
+/* tiêu đề mục: chữ lớn, canh trái, không đánh số */
+:root[data-skin='zune'] .sec-head { display: block; margin-bottom: 40px; }
+:root[data-skin='zune'] .sec-head > span { display: none; }
+:root[data-skin='zune'] .sec-head > :is(h1, h2) { font: 800 clamp(36px, 6vw, 72px)/1 var(--display); overflow-wrap: anywhere; }
+:root[data-skin='zune'] .sec-head .sh-type { width: auto; max-width: 100%; white-space: normal; animation: none; border: 0; }
+
+/* bo góc theo cấp: khung lớn 18px; viền bằng bóng mảnh (học từ Vercel) */
+:root[data-skin='zune'] main :is(.spot, .bg-panel.border) {
+  border-radius: 18px; border-color: transparent;
+  box-shadow: 0 0 0 1px var(--line), 0 18px 40px -28px rgb(11 21 51 / 0.45);
+}
+
+/* hero */
+:root[data-skin='zune'] .reveal-name { font-family: var(--display); font-stretch: 100%; font-weight: 800; letter-spacing: -0.05em; font-size: 23vw; }
+:root[data-skin='zune'] .reveal-intro { box-shadow: 0 0 0 1px var(--line); }
+:root[data-skin='zune'] .reveal-intro button { border-width: 1px; }
+:root[data-skin='zune'] .reveal-intro .reveal-main { background: var(--pop); border-color: var(--pop); color: var(--on-pop); }
+
+.ticker { overflow: hidden; white-space: nowrap; background: var(--pop, var(--amber)); color: var(--on-pop, var(--on-amber)); padding: 12px 0; }
+.ticker > div { display: inline-block; animation: ticker 40s linear infinite; font: 600 18px var(--display, var(--f-mono)); }
+.ticker:hover > div { animation-play-state: paused; }
+.ticker span { margin-right: 56px; }
 @keyframes ticker { to { transform: translateX(-50%); } }
+@media (max-width: 700px) { :root[data-skin='zune'] .reveal-name { font-size: 25vw; } }
 @media (prefers-reduced-motion: reduce) { .ticker > div { animation: none; } }

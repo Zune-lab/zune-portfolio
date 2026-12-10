@@ -76,3 +76,56 @@ Many of the small effects on the site are inspired by and adapted from [uiverse.
 - **Personal content** (name, signature, texts about me, journey log, links, photos) is **not** licensed for reuse, see [NOTICE.md](./NOTICE.md).
 - If you use this as a template, please replace everything personal with your own, and don't present this work as yours.
 - Original repository: https://github.com/Zune-lab/zune-portfolio, the commit history there is the record of authorship.
+
+---
+
+## Nhật ký thiết kế
+
+Quy ước: mỗi lần làm gì hoặc học được gì thì ghi thêm vào đây.
+
+### 2026-12-10: giao diện "mực xanh" (v4)
+
+**Đã làm**
+- Trước đó (v3): thêm dải chữ chạy dưới hero và `src/styles/redesign.css`.
+- Đổi bảng màu skin `zune`: nền trắng lạnh / xanh navy, một màu nhấn xanh mực (`#3340e0` sáng, `#9aa5ff` tối).
+- Tiêu đề và tên ở hero dùng Bricolage Grotesque (có tiếng Việt), đoạn văn dùng Inter, terminal và code giữ mono.
+- Bỏ số thứ tự mục, thẻ bo 18px với viền bằng bóng mảnh, dải chữ chậm hơn và dừng khi rê chuột.
+- Giữ nguyên nội dung, route và các skin khác.
+
+**Đã học** (số liệu từ bài phân tích của bên thứ ba, không phải tài liệu chính thức)
+- Linear: nền `#08090a`, màu thương hiệu `#5e6ad2`.
+- Vercel: nền `#fafafa`, chữ `#171717`, dùng bóng thay viền.
+- Stripe: màu thương hiệu `#533afd`, chữ navy `#061b31`.
+- Rút ra: nền trung tính, đúng một màu nhấn, chữ đậm màu thay vì đen tuyền.
+- Màu cũ (gần đen + xanh chanh) là kiểu mặc định rất hay gặp ở trang do AI tạo, nên đã bỏ.
+
+**Chưa làm**
+- Chưa xem trên trình duyệt thật (máy tính và điện thoại).
+- Chưa sửa riêng bố cục từng trang con.
+
+### 2026-12-10: đổi màu mặc định sang vàng + đen (v5)
+
+**Đã làm**
+- Skin `zune`: chế độ tối nền đen, nhấn vàng, điểm nổi xanh cyan; chế độ sáng nền vàng, chữ đen, link xanh đậm.
+- Nút chính ở hero và dải chữ chạy dùng màu điểm nổi.
+- Thêm mục chọn màu vào skill `web-design-vuong`.
+
+**Đã học**
+- Quy tắc 60-30-10: khoảng 60% màu chủ đạo, 30% màu phụ, 10% màu nhấn. Đây là gợi ý, không phải luật cứng.
+- Màu nhấn phải đọc được trên đúng nền chứa nó: cyan hợp nền đen, không hợp nền vàng.
+- Màu mặc định luôn là vàng + đen + một màu nổi bật.
+
+### 2026-12-10: tham khảo thư viện UI và làm intro mới (v6)
+
+**Đã làm**
+- Thay 9 ô vuông của preloader bằng intro: ô vuông kéo thành thanh rồi mở ra tên, bấm để bỏ qua.
+- Ghi danh sách web tham khảo và quy tắc chuyển động vào skill `web-design-vuong`.
+
+**Đã học** (chủ yếu từ kết quả tìm kiếm và trang giới thiệu, chưa chạy thử từng thư viện)
+- prompt-motion.com: bản tốt thường là một vật thể biến hình liên tục, có danh sách hiệu ứng bị cấm.
+- itshover: icon động khi rê chuột. motion-primitives: hiệu ứng chữ và tương tác nhỏ.
+- Watermelon, Kokonut: cài từng component qua shadcn. bencho: tương tác kéo, bấm, có âm thanh.
+- Mỗi trang chỉ nên có một hiệu ứng nổi bật.
+
+**Chưa làm**
+- Chưa gắn icon của itshover (cần thêm thư viện `motion`).
