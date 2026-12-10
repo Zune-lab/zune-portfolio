@@ -1,0 +1,29 @@
+name: Release
+
+# Giữ một "Release PR" luôn mở, tự cập nhật RELEASES.md + package.json từ Conventional Commits.
+# Gộp PR đó = tạo tag + GitHub Release. CHANGELOG.md (nhật ký thiết kế viết tay) không bị đụng tới.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

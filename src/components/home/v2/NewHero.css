@@ -1,0 +1,37 @@
+/* Hero. Màu chỉ dùng token (--pop/--on-pop, --text...), nên đổi skin/theme là tự đổi theo. Chỉ animate transform/opacity. */
+.nh-hero { position: relative; min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; padding-block: 48px 96px; isolation: isolate; }
+
+/* ánh đèn theo con trỏ: một vệt rất nhạt, nằm sau chữ */
+.nh-hero::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 40%), color-mix(in srgb, var(--pop, var(--amber)) 10%, transparent), transparent 70%);
+  opacity: 0; transition: opacity 0.6s ease;
+}
+@media (hover: hover) and (pointer: fine) { .nh-hero:hover::before { opacity: 1; } }
+
+.nh-who { margin: 0; min-height: 1.6em; color: var(--text-dim); font-size: 18px; font-variant-numeric: tabular-nums; }
+
+.nh-hero h1 { margin: 0; font: 800 clamp(44px, 10vw, 128px)/0.92 var(--display, var(--f-mono)); letter-spacing: -0.045em; display: flex; flex-wrap: wrap; column-gap: 0.22em; row-gap: 0.02em; }
+.nh-mask { position: relative; display: inline-block; overflow: hidden; padding: 0.04em 0 0.2em; }
+.nh-mask > span { position: relative; z-index: 1; display: inline-block; will-change: transform; }
+
+/* đầu mối: khối màu quét từ trái qua, chữ đổi sang màu trên nền khối (cùng "vật thể" với thanh ở intro) */
+.nh-lead { padding-inline: 0.12em; margin-inline: -0.12em; color: var(--on-pop, var(--on-amber)); }
+.nh-block { position: absolute; inset: 0.1em 0 0.02em; background: var(--pop, var(--amber)); transform-origin: left center; }
+.nh-lead > span { color: var(--on-pop, var(--on-amber)); }
+
+.nh-intro { max-width: 46ch; font-size: clamp(17px, 2.2vw, 20px); margin: 0; text-wrap: pretty; }
+.nh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+
+.nh-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 99px; font-weight: 700; background: var(--pop, var(--amber)); color: var(--on-pop, var(--on-amber)); }
+.nh-cta:focus-visible, .nh-ghost:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.nh-ghost { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-weight: 600; color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: color-mix(in srgb, var(--text) 35%, transparent); transition: text-decoration-color 0.2s ease; }
+@media (hover: hover) and (pointer: fine) { .nh-ghost:hover { text-decoration-color: var(--pop, var(--amber)); } }
+
+/* gợi ý cuộn: một nét dọc tự vẽ lặp lại thưa (chờ lâu, lặp chậm theo quy tắc attention loop) */
+.nh-scroll { position: absolute; left: 32px; bottom: 28px; width: 2px; height: 56px; background: color-mix(in srgb, var(--text) 18%, transparent); overflow: hidden; }
+.nh-scroll::after { content: ''; position: absolute; inset: 0; background: var(--text); transform: translateY(-100%); animation: nh-scroll 2.4s cubic-bezier(0.7, 0, 0.2, 1) 3s infinite; }
+@keyframes nh-scroll { 0% { transform: translateY(-100%); } 55%, 100% { transform: translateY(100%); } }
+
+@media (max-width: 640px) { .nh-scroll { display: none; } .nh-hero { padding-bottom: 64px; } }
+@media (prefers-reduced-motion: reduce) { .nh-scroll::after { animation: none; transform: none; opacity: 0.4; } }

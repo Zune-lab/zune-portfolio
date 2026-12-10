@@ -52,6 +52,27 @@ Distilled in new wording from the most-starred CI/CD repos on GitHub (list at th
 - Say what changed in the workflow, what was checked (actionlint, zizmor, local run) and what was not (real Pages deploy).
 - Note action versions used and when they were checked; actions move fast.
 
+## 9. This repo's pipeline (set up 2026-12-10)
+| Workflow | When | What it does |
+|---|---|---|
+| `ci.yml` | PR, any branch except main | lint, `check:skins`, build, uploads `dist` for 7 days |
+| `deploy.yml` | push to main, manual | same checks, then Pages deploy (deploy job alone has `pages: write`); skips doc-only pushes |
+| `codeql.yml` | main, PR, weekly | CodeQL for JS |
+| `dependency-review.yml` | PR | fails on high-severity dependency changes |
+| `secrets.yml` | PR, main | gitleaks over full history (pinned image, no third-party action) |
+| `workflow-lint.yml` | changes in `.github/` | actionlint + zizmor |
+| `lighthouse.yml` | PR touching site code | 3 runs; a11y and SEO >= 0.9 (error), perf >= 0.85 and best-practices >= 0.9 (warn). Local baseline: 94 / 96 / 96 / 100 |
+| `release-please.yml` | push to main | release PR from Conventional Commits; writes `RELEASES.md` + `package.json`, never `CHANGELOG.md` |
+| `pr-title.yml` | PR | title must be a Conventional Commit; title goes through `env:` |
+| `dependabot.yml` | weekly | npm + actions, 7-day cooldown, grouped |
+
+Rules for changing it:
+- All third-party actions are pinned to a commit SHA with the version in a comment. Versions checked 2026-12-10: checkout v7.0.1, setup-node v7.2.0, upload-artifact v7.0.2, upload-pages-artifact v5.0.0, deploy-pages v5.0.1, dependency-review-action v5.0.1, release-please-action v5.0.2, codeql-action v4.39.6. Dependabot keeps them fresh; re-check the SHA is the commit (use the `^{}` line for annotated tags).
+- Local commands before pushing: `npm run check`, `actionlint`, `zizmor .github`, `gitleaks detect`.
+- One-time repo settings (cannot be set from a workflow): Settings > Pages > Source = GitHub Actions; Settings > Actions > General > allow Actions to create pull requests (release-please); turn on Dependabot alerts and, in branch protection for `main`, require `check`, `analyze`, `gitleaks`, `title`.
+- PRs opened by `GITHUB_TOKEN` (release-please) do not start other workflows. If required checks hang on the release PR, switch release-please to a fine-grained PAT stored as a secret.
+- Not tested for real: the Pages deploy, CodeQL, dependency review and release-please (they need GitHub itself).
+
 ## Sources (read these for depth)
 - nektos/act (~73k stars): run Actions locally
 - sdras/awesome-actions (~28k): curated action list (last updated 2024, check freshness)

@@ -1,10 +1,3 @@
-.nh-hero { min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; }
-.nh-hero h1 { margin: 0; font: 800 clamp(46px, 11vw, 148px)/0.95 var(--display, var(--f-mono)); letter-spacing: -0.04em; display: flex; flex-wrap: wrap; column-gap: 0.25em; }
-.nh-mask { display: inline-block; overflow: hidden; padding-bottom: 0.1em; }
-.nh-mask > span { display: inline-block; }
-.nh-who { color: var(--text-dim); font-size: 18px; margin: 0; }
-.nh-intro { max-width: 46ch; font-size: 18px; margin: 0; }
-.nh-cta { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 99px; font-weight: 700; background: var(--pop, var(--amber)); color: var(--on-pop, var(--on-amber)); }
 .nh-title { font: 800 clamp(32px, 5vw, 60px)/1.05 var(--display, var(--f-mono)); letter-spacing: -0.03em; margin: 0 0 28px; }
 .nh-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .nh-grid li { display: flex; }

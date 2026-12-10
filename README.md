@@ -77,6 +77,48 @@ Many of the small effects on the site are inspired by and adapted from [uiverse.
 - If you use this as a template, please replace everything personal with your own, and don't present this work as yours.
 - Original repository: https://github.com/Zune-lab/zune-portfolio, the commit history there is the record of authorship.
 
+## Design references
+
+The intro and hero were rebuilt after studying these sites. The notes below are the ideas I took, in my own words; the full rules live in `.claude/skills/web-design-vuong/SKILL.md`.
+
+| Source | What I took |
+|---|---|
+| [prompt-motion.com](https://www.prompt-motion.com) | Direct motion like a film: beats on one timeline (`src/config/intro.js`), fast and smooth, never bouncy |
+| [itshover.com](https://www.itshover.com) | Icons that only move on hover, focus or press (the arrow in the main button redraws itself) |
+| [motion-primitives.com](https://motion-primitives.com) | Text scramble, magnetic button, cursor spotlight |
+| [ui.watermelon.sh](https://ui.watermelon.sh) | Where to browse blocks; the shadcn registry install flow |
+| [kokonutui.com](https://kokonutui.com) | Buttons that give real feedback, quiet cards |
+| [bencho.dev](https://bencho.dev) | Group interactions by gesture; sound is synthesised and off by default |
+| [awwwards.com](https://www.awwwards.com/websites/portfolio/) | One big idea per page, very few colours, a real jury rubric to self-check against |
+| [Emil Kowalski's skills](https://github.com/emilkowalski/skills) | Choreography: one lead element, shrinking stagger, one entrance per container |
+
+No code was copied from these sites; each effect is written for this project. Check each library's licence before copying code from it.
+
+## Intro and hero
+
+- **Intro:** a single block changes shape (dot, square, bar, name), then lifts away like a curtain. Click or press Enter to skip. With reduced motion it just fades.
+- **Hero:** the words rise one by one (gaps shrink along the line), the last word gets a block that sweeps in, the intro line and the buttons follow. The "who" line decodes once on load. Everything reads its timing from `src/config/intro.js`, so one number moves the whole sequence.
+
+## CI/CD
+
+Everything runs on GitHub Actions (`.github/workflows/`). Locally, `npm run check` does what CI does (lint, skin contrast, build).
+
+| Workflow | What it does |
+|---|---|
+| CI | lint + skin contrast + build on every PR and branch |
+| Deploy to GitHub Pages | same checks, then publishes `main`; run it by hand on an old commit to roll back |
+| CodeQL | weekly and per-PR code scanning |
+| Dependency review | blocks PRs that add vulnerable packages |
+| Secret scan | gitleaks over the whole history |
+| Workflow lint | actionlint + zizmor on any change to `.github/` |
+| Lighthouse | accessibility and SEO must stay >= 90 on PRs |
+| Release | release-please keeps a release PR open and writes `RELEASES.md` from Conventional Commits |
+| PR title | titles look like `feat: ...` / `fix: ...` |
+
+Dependabot opens grouped weekly updates for npm and for the actions themselves. All third-party actions are pinned to a commit SHA. Use Conventional Commit messages (`feat:`, `fix:`, `docs:`, `ci:`) so releases are generated correctly. `CHANGELOG.md` stays my hand-written design log.
+
+One-time setup in the repo settings: Pages source = GitHub Actions, allow Actions to create pull requests, and require the checks above on `main`.
+
 ## Changelog
 
 The design log and per-version changes live in [CHANGELOG.md](./CHANGELOG.md).

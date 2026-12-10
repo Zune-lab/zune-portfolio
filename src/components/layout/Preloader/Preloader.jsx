@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import './Preloader.css';
 import { site } from '../../../config/site.js';
+import { INTRO } from '../../../config/intro.js';
 
+// Intro "một vật thể không cắt cảnh": chấm -> ô vuông -> thanh -> tên, rồi cả tấm kéo lên để lộ hero.
+// Bấm (hoặc Enter/Space khi đang focus) để bỏ qua. Giảm chuyển động: không có hoạt cảnh, chỉ hiện tên rồi mở.
 export default function Preloader() {
   const [hidden, setHidden] = useState(false);
   const [removed, setRemoved] = useState(false);
@@ -10,7 +13,7 @@ export default function Preloader() {
     let cancelled = false;
     const timers = [];
     const wait = (ms) => new Promise((resolve) => timers.push(setTimeout(resolve, ms)));
-    const minDelay = wait(1400);
+    const minDelay = wait(INTRO.hold);
     let onLoad = null;
     const pageLoad = new Promise((resolve) => {
       if (document.readyState === 'complete') resolve();
@@ -25,7 +28,7 @@ export default function Preloader() {
     Promise.all([minDelay, Promise.race([pageLoad, maxWait])]).then(() => {
       if (cancelled) return;
       setHidden(true);
-      timers.push(setTimeout(() => setRemoved(true), 500));
+      timers.push(setTimeout(() => setRemoved(true), INTRO.curtain + 50));
     });
     return () => {
       cancelled = true;
@@ -36,16 +39,20 @@ export default function Preloader() {
 
   if (removed) return null;
 
+  const skip = () => setRemoved(true);
   return (
     <div
       id="preloader"
-      onClick={() => setRemoved(true)}
-      className={`fixed inset-0 z-[999] bg-bg flex flex-col items-center justify-center gap-[22px] ${
-        hidden ? 'hide' : ''
-      }`}
+      role="button"
+      tabIndex={0}
+      aria-label={`Loading ${site.handle}. Press to skip`}
+      onClick={skip}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && skip()}
+      className={`fixed inset-0 z-[999] bg-bg flex flex-col items-center justify-center ${hidden ? 'hide' : ''}`}
     >
-      <div className="intro-bar" aria-hidden="true">{site.name}</div>
-      <span className="sr-only">Loading {site.handle}</span>
+      <div className="intro-bar" aria-hidden="true">
+        <span>{site.name}</span>
+      </div>
     </div>
   );
 }

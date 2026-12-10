@@ -1,0 +1,38 @@
+name: CI
+
+# Kiểm tra mọi nhánh và PR. Cùng lệnh với máy bạn: `npm run check`.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main] # main đã được kiểm tra trong deploy.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# push và pull_request của cùng một nhánh dùng chung nhóm: chạy lại thì huỷ lượt cũ
+concurrency:
+  group: ci-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check:skins
+      - run: npm run build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist
+          retention-days: 7

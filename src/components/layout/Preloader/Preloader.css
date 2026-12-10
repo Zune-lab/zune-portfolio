@@ -1,20 +1,28 @@
-#preloader {
-  transition: opacity 0.5s ease;
-}
-#preloader.hide {
-  opacity: 0;
-  pointer-events: none;
-}
+/* Tấm màn: kéo lên (transform) thay vì mờ dần, để hero hiện ra "dưới" nó. Chỉ animate transform/opacity/clip-path. */
+#preloader { transition: transform 0.65s cubic-bezier(0.7, 0, 0.2, 1); will-change: transform; cursor: pointer; }
+#preloader.hide { transform: translateY(-100%); pointer-events: none; }
+#preloader:focus-visible { outline: 3px solid var(--pop, var(--amber)); outline-offset: -6px; }
 
-/* Intro "một vật thể không cắt cảnh": ô vuông -> thanh -> tên. */
+/* Một vật thể đổi hình: chấm (0-18%) -> ô vuông -> thanh ngang (45%) -> chữ lộ ra từ trái. Không nảy, không lướt cắt. */
 .intro-bar {
-  padding: 12px 28px; background: var(--pop, var(--amber)); color: var(--on-pop, var(--on-amber));
-  font: 800 clamp(40px, 11vw, 112px)/1.1 var(--display, var(--f-mono)); text-transform: uppercase;
-  animation: intro-open 1.1s cubic-bezier(0.7, 0, 0.2, 1) both;
+  position: relative; overflow: hidden; padding: 12px 28px;
+  background: var(--pop, var(--amber)); color: var(--on-pop, var(--on-amber));
+  font: 800 clamp(40px, 11vw, 112px)/1.1 var(--display, var(--f-mono)); letter-spacing: -0.04em; text-transform: uppercase;
+  animation: intro-shape 1.15s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
-@keyframes intro-open {
-  0% { clip-path: inset(45% 48% 45% 48%); }
-  40% { clip-path: inset(45% 0 45% 0); }
+.intro-bar > span { display: block; animation: intro-text 1.15s cubic-bezier(0.7, 0, 0.2, 1) both; }
+@keyframes intro-shape {
+  0% { clip-path: inset(48% 49% 48% 49%); }
+  20% { clip-path: inset(40% 44% 40% 44%); }
+  55% { clip-path: inset(40% 0 40% 0); }
   100% { clip-path: inset(0); }
 }
-@media (prefers-reduced-motion: reduce) { .intro-bar { animation: none; } }
+@keyframes intro-text {
+  0%, 45% { transform: translateY(105%); }
+  100% { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-bar, .intro-bar > span { animation: none; }
+  #preloader { transition: opacity 0.3s ease; }
+  #preloader.hide { transform: none; opacity: 0; }
+}

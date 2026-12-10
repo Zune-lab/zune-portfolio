@@ -2,6 +2,44 @@
 
 Quy ước: mỗi lần làm gì hoặc học được gì thì ghi thêm vào đây.
 
+## 2026-12-10: bộ GitHub Actions đầy đủ (v7)
+
+**Đã làm**
+- `ci.yml` (PR và nhánh), `deploy.yml` làm chặt hơn (thêm `check:skins`, quyền tối thiểu, timeout, không giữ token khi checkout, bỏ qua push chỉ sửa tài liệu).
+- Mới: CodeQL, dependency review, gitleaks, actionlint + zizmor, Lighthouse CI, release-please, kiểm tra tiêu đề PR, Dependabot (npm + actions, chờ 7 ngày).
+- Mọi action bên thứ ba ghim theo SHA (đã tra từng SHA là commit thật).
+- Thêm `npm run check`, mẫu PR và issue, `.lighthouseci/` vào `.gitignore`; cập nhật skill `ci-cd-vuong` và README.
+
+**Đã kiểm tra**
+- actionlint sạch; zizmor không có lỗi (chế độ offline); gitleaks quét 119 commit không có rò rỉ; `npm run check` qua; Lighthouse chạy thật ở máy: hiệu năng 94, truy cập 96, best-practices 96, SEO 100.
+
+**Chưa làm / cần bạn**
+- Chưa chạy trên GitHub thật (deploy Pages, CodeQL, dependency review, release-please). Chưa push vì chưa có quyền ghi từ đây.
+- Cần bật trong Settings: Pages source = GitHub Actions; cho phép Actions tạo PR; chọn các check bắt buộc cho `main`.
+- Lịch sử commit cũ không theo Conventional Commits nên bản release đầu chỉ xuất hiện sau commit `feat:` / `fix:` đầu tiên.
+
+## 2026-12-10: intro và hero mới (v6)
+
+**Đã làm**
+- Intro: một khối đổi hình (chấm, ô vuông, thanh, tên) rồi kéo lên như tấm màn; bấm hoặc Enter để bỏ qua; giảm chuyển động thì chỉ mờ dần.
+- Hero tách ra `src/components/home/v2/NewHero.jsx`: chữ trồi lên với khoảng cách thu hẹp dần, từ "things." có khối màu quét qua, dòng tên giải mã một lần, nút chính nam châm có mũi tên tự vẽ khi rê, ánh đèn nhẹ theo chuột, một nét cuộn dọc lặp thưa.
+- Nhịp thời gian đặt một chỗ ở `src/config/intro.js`.
+- Cập nhật skill `web-design-vuong` (mỗi trang tham khảo + quy tắc choreography, gesture, âm thanh) và README (bảng nguồn tham khảo).
+
+**Đã học**
+- prompt-motion: chỉ đạo chuyển động theo beat trên một timeline, nói rõ "nhanh, mượt, không nảy".
+- itshover và motion-primitives: icon và hiệu ứng chữ nhỏ, chỉ động khi người dùng chạm vào.
+- bencho: nhóm theo cử chỉ; âm thanh tạo bằng Web Audio, mặc định tắt.
+- awwwards: một ý lớn mỗi trang, rất ít màu (Arc's Portfolio chỉ có 2 màu), điểm chấm 40% thiết kế / 30% dễ dùng / 20% sáng tạo / 10% nội dung.
+- Emil Kowalski: một đầu mối mỗi nhóm chuyển động, không stagger đều, thoát nhanh và đơn giản.
+
+**Đã kiểm tra**
+- Build và lint sạch; không tràn ngang ở 1366px và 390px; xem ảnh chụp tối (dark) trên máy tính và điện thoại, và giao diện sáng (light) trên máy tính.
+
+**Chưa làm**
+- Chưa chụp light trên điện thoại và các skin khác; chưa thử trên điện thoại thật.
+- Chưa ghi hình để xem từng khung chuyển động.
+
 ## 2026-12-10: giao diện "mực xanh" (v4)
 
 **Đã làm**

@@ -1,11 +1,11 @@
 // Trang chủ mới. Mỗi khối dùng một kiểu tương tác hợp với việc của nó.
 import { Suspense, useState } from 'react';
-import { motion, MotionConfig, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
+import { motion, MotionConfig } from 'motion/react';
 import './NewHome.css';
+import NewHero from './NewHero.jsx';
 import '../../../projects/Projects.css';
 import { featured, arts } from '../../../projects/index.js';
 import { slugOf } from '../../../projects/slug.js';
-import { site } from '../../../config/site.js';
 import { aboutBlurb, stack } from '../../../data/profile.js';
 import { LAB_ITEMS } from '../../../config/lab-items.js';
 import { SECTION_ANCHOR, WRAP } from '../../../config/ui.js';
@@ -20,51 +20,6 @@ const Arrow = () => (
     <path d="M6 18 18 6M8 6h10v10" />
   </motion.svg>
 );
-
-// nút "nam châm" cho đúng một hành động chính
-function Magnetic({ children, ...rest }) {
-  const calm = useReducedMotion();
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 220, damping: 22 });
-  const sy = useSpring(y, { stiffness: 220, damping: 22 });
-  const move = (e) => {
-    if (calm || e.pointerType !== 'mouse') return;
-    const r = e.currentTarget.getBoundingClientRect();
-    x.set((e.clientX - r.left - r.width / 2) * 0.25);
-    y.set((e.clientY - r.top - r.height / 2) * 0.35);
-  };
-  const reset = () => { x.set(0); y.set(0); };
-  return (
-    <motion.a style={{ x: sx, y: sy }} onPointerMove={move} onPointerLeave={reset} className="nh-cta" {...rest}>
-      {children}
-    </motion.a>
-  );
-}
-
-function Hero() {
-  const words = ['I', 'make', 'small', 'weird', 'things.'];
-  const toWork = (e) => {
-    e.preventDefault();
-    document.getElementById('featured')?.scrollIntoView({ block: 'start' });
-  };
-  return (
-    <header className={`${WRAP} nh-hero`}>
-      <p className="nh-who">{site.realName}, {site.role}</p>
-      <h1 aria-label={words.join(' ')}>
-        {words.map((w, i) => (
-          <span key={w} className="nh-mask" aria-hidden="true">
-            <motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: 1.2 + i * 0.07, duration: 0.6, ease: [0.7, 0, 0.2, 1] }}>
-              {w}
-            </motion.span>
-          </span>
-        ))}
-      </h1>
-      <p className="nh-intro">{site.content.heroIntro}</p>
-      <Magnetic href="#featured" onClick={toWork}>View projects</Magnetic>
-    </header>
-  );
-}
 
 function Work({ onNavigate }) {
   const [on, setOn] = useState(null);
@@ -100,7 +55,7 @@ export default function NewHome({ onNavigate }) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="nh">
-        <Hero />
+        <NewHero />
         <Work onNavigate={onNavigate} />
         <TerminalSection onNavigate={onNavigate} />
         <section id="about-teaser" className={SECTION_ANCHOR}>

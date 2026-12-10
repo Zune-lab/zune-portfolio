@@ -20,20 +20,42 @@ Distilled in new wording from the sources listed at the end. The user's own word
 - A pop colour must contrast with what it sits on: cyan works on black, not on yellow.
 - Check every text/background pair (4.5:1) before shipping.
 
-## Reference sites (checked 2026-12-10; use for ideas, check the licence before copying)
-- prompt-motion.com: motion videos made with Claude, each with its prompt. Good for intros.
-- itshover.com: React icons that animate on hover (needs `motion`).
-- motion-primitives.com: small Motion + Tailwind pieces (text effects, dock, magnetic, morphing dialog).
-- ui.watermelon.sh: MIT shadcn registry (components, blocks, templates).
-- kokonutui.com: shadcn + Motion; buttons with real feedback (hold or slide to confirm).
-- bencho.dev: drag, press and swipe micro-interactions with sound (keep sound off by default).
-- Others: React Bits, Magic UI, Aceternity (showpieces); Animate UI (everyday controls).
+## Reference sites (checked 2026-12-10; ideas only, check the licence before copying code)
+Each line: what it is, then what to take from it.
+- **prompt-motion.com** (gallery of Claude-made motion videos, each with its prompt). Take: direct motion like a film, in beats on one timeline, scenes with no magic numbers. Prompts that work say "fast and smooth, not bouncy", name a style instead of describing it, and ask to check first/middle/last frame for clipped text.
+- **itshover.com** (263 icons, React + Motion; MIT per its repo, one mirror says Apache 2.0, check). Take: an icon moves only on hover, focus or press, drawn with strokes (draw / nudge), never a loop. Each icon exposes start/stop so a parent card can drive it.
+- **motion-primitives.com** (about 34 pieces, Motion + Tailwind, MIT). Take: text effect per word/char, text scramble, magnetic, spotlight, tilt, morphing dialog, animated number. They are small on purpose: copy the idea, not the layout.
+- **ui.watermelon.sh** (1000+ free shadcn registry items, MCP endpoint). Take: browse it for blocks and layout patterns, install through the shadcn CLI so the source lives in your repo.
+- **kokonutui.com** (100+ free components, MIT, plus a paid Pro). Take: buttons with real feedback (hold, slide to confirm), cards that are alive but quiet, AI-style inputs.
+- **bencho.dev** (44 free blocks, 24 synthesised sounds, MIT; Pro blocks, name and photos not covered). Take: group by gesture (slide, hover, drag, press, type, swipe); sounds come from Web Audio with no audio files; keep sound off by default.
+- **awwwards.com** (SOTD / portfolios; jury scores Design 40, Usability 30, Creativity 20, Content 10; Developer Award adds semantics, animation, accessibility, performance, responsive, markup). Take: one big idea per site (a VHS tape slider, a single 2-colour palette #fff/#111), real 404 and page transitions, content that is specific. Never copy a site; copy the level of commitment.
+- **emilkowalski skills on ui-skills.com** (choreograph, gestures, improve-animations). Take: see "Choreography" below.
+- **React Bits, Magic UI, Aceternity, Cult UI** (showpiece effects; Aceternity's licence page needs a check). Animate UI (everyday controls). Use one effect from them, not five.
 
 ## Motion and intros
-- Intro: one object that keeps changing shape, no cuts, under 2 s, click to skip.
-- No bouncy easing, particles, glows or 3D spins.
-- One showpiece effect per page; icons move only on hover or press.
+- Intro: one object that keeps changing shape (dot, square, bar, name), no cuts, under 1.5 s of motion, click or Enter to skip, then it lifts away (transform) so the hero is already underneath. Hero words start on the last beat of the lift.
+- One clock: intro and hero read the same timings from `src/config/intro.js`. No timing numbers inside scenes.
+- No bouncy easing, particles, glows or 3D spins. Default curve `cubic-bezier(0.7, 0, 0.2, 1)` for entrances; `0.23, 1, 0.32, 1` for small hover moves.
+- One showpiece per page; icons move only on hover, focus or press.
 - Porting from a library: take the idea first; add a dependency only if CSS cannot do it.
+
+### Choreography (hero entrance and anything with several moving parts)
+- Cast each element: Lead (moves first, travels most), Support (follows, smaller), Decoration (fade only), Static (does not move).
+- One entrance per container: if the parent animates in, children do not also stagger.
+- Stagger gaps shrink along the group (e.g. 0, .09, .165, .225, .27 s) instead of equal steps. Hero or marketing may use 100-150 ms steps; product UI 30-80 ms and under 300 ms total. Never stagger menus, lists or anything opened often.
+- Together by default; sequence only when order carries meaning; overlap the handoff so it reads as one gesture.
+- Exits are short, simultaneous and mirror the entry.
+- Idle attention loops wait about 2.5 s, repeat rarely, and stop while the user interacts.
+- Reduced motion: drop movement and delays, keep opacity, content appears together.
+
+### Gestures and press feedback
+- While the pointer is down the element is the finger: 1:1, no spring, no transition, no React state per move. After release, a spring seeded with the release velocity.
+- Dismiss on distance OR velocity. Bounce only at the end of a drag, 0.1-0.3, none for button clicks.
+- Hold-to-confirm uses `linear` for the hold and a fast ease-out for cancel.
+- Never use keyframes on something a gesture can touch (they cannot be caught mid-flight). Hover effects only under `(hover: hover) and (pointer: fine)`.
+
+### Sound (from bencho)
+Off by default, short (under 150 ms), tied to a real action, one volume setting. Generate with Web Audio, no files.
 
 ## 2. Avoid defaults
 Purple-blue gradients, glows, gradient text, emoji as icons, small tracked ALL-CAPS eyebrow labels, rows of identical cards, one italic accent word in a headline, fake metrics.
@@ -63,3 +85,5 @@ Test: if swapping in another name leaves the page just as fitting, it is a templ
 - https://github.com/heydamir/unslop by Damir Sokolovsky (CC BY 4.0)
 - https://github.com/nextlevelbuilder/ui-ux-pro-max-skill (MIT): searchable palettes, fonts, UX rules
 - https://github.com/ibelick/ui-skills (MIT)
+- https://github.com/emilkowalski/skills (choreograph, gestures, improve-animations; browse via ui-skills.com)
+- https://www.awwwards.com/websites/portfolio/ (portfolio winners; read the Elements and Score sections of a site page)
