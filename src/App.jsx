@@ -3,7 +3,7 @@ import Preloader from './components/layout/Preloader/Preloader.jsx';
 import ErrorBoundary from './components/layout/ErrorBoundary.jsx';
 import Loader from './components/layout/Loader/Loader.jsx';
 import Navbar from './components/layout/Navbar/Navbar.jsx';
-import Hero from './components/home/Hero.jsx';
+import Hero from './components/home/HeroReveal.jsx';
 import { FeaturedProjects, AboutTeaser, LabTeaser, TerminalSection } from './components/home/HomeSections.jsx';
 import Contact from './components/home/Contact.jsx';
 import { Signature, Footer } from './components/layout/Signature/Signature.jsx';
@@ -282,7 +282,7 @@ export default function App() {
         </Suspense>
       ) : (
         <>
-          <Hero onNavigate={handleNavigate} />
+          <Hero />
           <TerminalSection onNavigate={handleNavigate} />
           <FeaturedProjects onNavigate={handleNavigate} />
           <AboutTeaser onNavigate={handleNavigate} />
