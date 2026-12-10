@@ -3,9 +3,7 @@ import Preloader from './components/layout/Preloader/Preloader.jsx';
 import ErrorBoundary from './components/layout/ErrorBoundary.jsx';
 import Loader from './components/layout/Loader/Loader.jsx';
 import Navbar from './components/layout/Navbar/Navbar.jsx';
-import Hero from './components/home/HeroReveal.jsx';
-import { FeaturedProjects, AboutTeaser, LabTeaser, TerminalSection } from './components/home/HomeSections.jsx';
-import Contact from './components/home/Contact.jsx';
+import NewHome from './components/home/v2/NewHome.jsx';
 import { Signature, Footer } from './components/layout/Signature/Signature.jsx';
 import { emitReaction } from './lib/reactions.js';
 import { startShakeWatch } from './lib/shake.js';
@@ -15,7 +13,7 @@ import Alive from './components/layout/Alive/Alive.jsx';
 import { pageOfView, titleOf, topOf, viewFromLocation } from './config/pages.js';
 import { pathOf } from './lib/paths.js';
 import { storageSet } from './lib/storage.js';
-import { site, storageKey } from './config/site.js';
+import { storageKey } from './config/site.js';
 import { canHover, prefersReducedMotion } from './lib/env.js';
 import { timeOfDay } from './lib/siteTime.js';
 import { pausableInterval } from './lib/timers.js';
@@ -282,21 +280,7 @@ export default function App() {
         </Suspense>
       ) : (
         <>
-          <Hero />
-          <div className="ticker" aria-hidden="true">
-            <div>
-              {Array.from({ length: 4 }, () => site.content.phrases)
-                .flat()
-                .map((p, i) => (
-                  <span key={i}>{p}</span>
-                ))}
-            </div>
-          </div>
-          <TerminalSection onNavigate={handleNavigate} />
-          <FeaturedProjects onNavigate={handleNavigate} />
-          <AboutTeaser onNavigate={handleNavigate} />
-          <LabTeaser onNavigate={handleNavigate} />
-          <Contact />
+          <NewHome onNavigate={handleNavigate} />
         </>
       )}
       </ErrorBoundary>

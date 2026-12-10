@@ -129,3 +129,17 @@ Quy ước: mỗi lần làm gì hoặc học được gì thì ghi thêm vào �
 
 **Chưa làm**
 - Chưa gắn icon của itshover (cần thêm thư viện `motion`).
+
+### 2026-12-10: dựng lại trang chủ (v7)
+
+**Đã làm**
+- Trang chủ mới ở `src/components/home/v2/`: hero chữ lớn, lưới project, about + lab, giữ terminal và contact.
+- Mỗi phần một kiểu tương tác: chữ hero trượt lên một lần, nút chính hút theo chuột, viền thẻ trượt giữa các project, mũi tên động khi rê.
+- Thêm thư viện `motion`. Sau khi áp patch cần chạy `npm install`.
+
+**Đã học**
+- Không thư viện nào hợp nhất cho mọi thứ: CSS cho bố cục và hiệu ứng đơn giản, `motion` cho chuyển động theo người dùng.
+
+**Chưa làm**
+- Navbar, terminal, contact và các trang about / projects / lab vẫn là bản cũ (chỉ đổi màu, chữ).
+- Hero cũ (`HeroReveal`) không còn dùng ở trang chủ nhưng file vẫn giữ.
