@@ -17,7 +17,6 @@ object Site {
     const val COUNTRY = "VN"
     const val HOST = "hcmc"
     const val EMAIL = "nguyenhaivuong06@gmail.com"
-    const val PHONE = "84909840611"
 
     val zone: ZoneId = ZoneId.of("Asia/Ho_Chi_Minh")
     /** Start hour of each part of the day (owner's timezone). online = [day, night) */
@@ -108,12 +107,7 @@ data class Social(val name: String, val url: String, val brand: Long, val glyph:
 
 object Socials {
     val all = listOf(
-        Social("facebook", "https://www.facebook.com/zuongnguyn06", 0xFF1877F2, "f"),
-        Social("instagram", "https://www.instagram.com/zun.nguyn/", 0xFFD6249F, "ig"),
-        Social("x", "https://x.com/Zunne06", 0xFF181818, "X"),
         Social("discord", "https://discord.com/users/1537980605940105331", 0xFF7289DA, "dc"),
-        Social("zalo", "https://zalo.me/${Site.PHONE}", 0xFF0068FF, "Z"),
-        Social("whatsapp", "https://wa.me/${Site.PHONE}", 0xFF075E54, "wa"),
         Social("github", Site.GITHUB_URL, 0xFF181818, "gh"),
     )
 }

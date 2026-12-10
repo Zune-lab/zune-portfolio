@@ -15,7 +15,6 @@ enum Site {
     static let country = "VN"
     static let host = "hcmc"
     static let email = "nguyenhaivuong06@gmail.com"
-    static let phone = "84909840611"
 
     static let timezone = "Asia/Ho_Chi_Minh"
     /// Start hour of each part of the day (owner's timezone). online = [day, night)
@@ -105,12 +104,7 @@ struct Social: Identifiable {
 enum Socials {
     // The web draws Font Awesome paths; natively we show a brand-coloured badge with a short glyph.
     static let all: [Social] = [
-        Social(name: "facebook", url: URL(string: "https://www.facebook.com/zuongnguyn06")!, brand: 0x1877F2, glyph: "f"),
-        Social(name: "instagram", url: URL(string: "https://www.instagram.com/zun.nguyn/")!, brand: 0xD6249F, glyph: "ig"),
-        Social(name: "x", url: URL(string: "https://x.com/Zunne06")!, brand: 0x181818, glyph: "X"),
         Social(name: "discord", url: URL(string: "https://discord.com/users/1537980605940105331")!, brand: 0x7289DA, glyph: "dc"),
-        Social(name: "zalo", url: URL(string: "https://zalo.me/\(Site.phone)")!, brand: 0x0068FF, glyph: "Z"),
-        Social(name: "whatsapp", url: URL(string: "https://wa.me/\(Site.phone)")!, brand: 0x075E54, glyph: "wa"),
         Social(name: "github", url: Site.githubURL, brand: 0x181818, glyph: "gh"),
     ]
 }

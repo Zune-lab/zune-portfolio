@@ -62,9 +62,6 @@ I'm an introvert by default and I get to know people slowly. I like the kind of 
 ## Find me
 
 - GitHub: [Zune-lab](https://github.com/Zune-lab)
-- Facebook: [zuongnguyn06](https://www.facebook.com/zuongnguyn06)
-- Instagram: [@zun.nguyn](https://www.instagram.com/zun.nguyn/)
-- X: [@Zunne06](https://x.com/Zunne06)
 - Discord: [Zune](https://discord.com/users/1537980605940105331)
 
 ## Credits

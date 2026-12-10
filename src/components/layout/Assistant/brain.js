@@ -240,7 +240,7 @@ export function answer(raw, ctx = {}) {
   if (/^(contact|lien he)$/.test(q)) return reply('Taking you to the contact section.', [toContact(), { label: 'Copy email', type: 'copy', text: email }], 0);
   if (has(q, /\b(hire|contact|email|e-mail|mail|reach|message|get in touch|talk to|work with|lien he|thue)\b/) && !/\btalk to me\b/.test(q)) return contactInfo();
   if (has(q, /\b(battery|energy)\b/)) return battery();
-  if (has(q, /\b(social|socials|github|facebook|instagram|discord|zalo|twitter|follow|links?)\b/, /\bon x\b/)) {
+  if (has(q, /\b(social|socials|github|discord|follow|links?)\b/)) {
     if (/\bgithub\b/.test(q)) return reply(`${site.name} lives on GitHub as ${site.githubUser}.`, [link('Open GitHub', githubUrl), ask('Show social links', 'socials')]);
     const one = socials.find((x) => new RegExp(`\\b${norm(x.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(q));
     if (one) return reply(`${site.name} is on ${one.name}.`, [link(`Open ${one.name}`, one.href), ask('Show social links', 'socials')]);

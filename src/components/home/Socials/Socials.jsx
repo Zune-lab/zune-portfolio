@@ -1,7 +1,7 @@
 import './Socials.css';
 import { socials } from '../../../data/socials.js';
 
-function SocialButton({ name, href, brand, viewBox, path, zalo }) {
+function SocialButton({ name, href, brand, viewBox, path }) {
   return (
     <a
       href={href}
@@ -13,22 +13,7 @@ function SocialButton({ name, href, brand, viewBox, path, zalo }) {
       <span className="social-btn relative flex items-center justify-center w-[52px] h-[52px] rounded-[10px] transition-transform duration-300">
         <span className="social-btn-icon relative z-10 flex items-center justify-center w-full h-full rounded-[11px] border text-white">
           <svg viewBox={viewBox} className="w-[22px] h-[22px]" fill="currentColor">
-            {zalo ? (
-              <>
-                <path
-                  d="M4 4h16a1 1 0 011 1v11a1 1 0 01-1 1H9l-4.5 3.5V17H4a1 1 0 01-1-1V5a1 1 0 011-1z"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-                <text x="12" y="13.5" fontSize="7.5" fontWeight="700" fill="currentColor" textAnchor="middle">
-                  Z
-                </text>
-              </>
-            ) : (
-              <path d={path} />
-            )}
+            <path d={path} />
           </svg>
         </span>
         <span className="social-btn-bg absolute inset-0 z-0 rounded-[11px] pointer-events-none" style={{ background: brand }} />

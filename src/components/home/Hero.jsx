@@ -96,10 +96,10 @@ export default function Hero({ onNavigate }) {
 
         <div className="grid grid-cols-1 md:grid-cols-[1fr_1.05fr] gap-10 md:gap-14 mt-9 items-start">
           <div>
-            <p className="text-ink text-lg leading-relaxed max-w-[440px]">
+            <p data-solid className="text-ink text-lg leading-relaxed max-w-[440px]">
               {site.content.heroIntro}
             </p>
-            <p className="font-mono text-[13px] text-dim mt-4">{site.content.heroNote}</p>
+            <p data-solid className="font-mono text-[13px] text-dim mt-4 w-fit">{site.content.heroNote}</p>
             {/* data-solid-kids / data-solid: chữ của sân chơi (HeroLetters) đáp lên các phần tử này */}
             <div className="flex gap-3.5 mt-8 flex-wrap items-center" data-solid-kids>
               <Btn31 onClick={() => scrollToAnchor('#featured')}>view projects</Btn31>

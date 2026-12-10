@@ -24,6 +24,8 @@ const FONTS_URL =
 const TOKENS = {
   fontsUrl: FONTS_URL,
   name: site.name,
+  role: site.role,
+  location: site.location,
   handle: site.handle,
   year: site.year,
   repo: site.repo,

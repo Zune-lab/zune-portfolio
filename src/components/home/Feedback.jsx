@@ -95,7 +95,7 @@ export default function Feedback() {
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="Write something about this page..."
+            placeholder="Say hi, ask something, or tell me what you're building..."
             required
             aria-label="Your feedback"
             className="w-full min-h-[110px] resize-y bg-panel border border-line rounded-lg px-3.5 py-3 text-ink text-sm outline-hidden focus:border-amber placeholder:text-dim"
