@@ -143,3 +143,15 @@ Quy ước: mỗi lần làm gì hoặc học được gì thì ghi thêm vào �
 **Chưa làm**
 - Navbar, terminal, contact và các trang about / projects / lab vẫn là bản cũ (chỉ đổi màu, chữ).
 - Hero cũ (`HeroReveal`) không còn dùng ở trang chủ nhưng file vẫn giữ.
+
+### 2026-12-10: navbar và trang projects (v8)
+
+**Đã làm**
+- Navbar desktop: viên nền màu nổi trượt theo link đang rê hoặc focus.
+- Trang projects: khung bo 24px, dòng cao hơn, ẩn số thứ tự; chế độ sáng dùng chữ đen cho tên project.
+
+**Đã học**
+- Màu riêng của từng project khó đọc trên nền vàng, nên chế độ sáng phải dùng màu chữ chung.
+
+**Chưa làm**
+- Trang about, lab, terminal, contact và menu điện thoại chưa dựng lại.

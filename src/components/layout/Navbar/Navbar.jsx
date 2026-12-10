@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { motion, useReducedMotion } from 'motion/react';
 import ThemeToggleTorch from '../ThemeToggleTorch/ThemeToggleTorch.jsx';
 import SkinButton from '../Skin/SkinButton.jsx';
 import ScrollArrow from '../ScrollArrow/ScrollArrow.jsx';
@@ -27,8 +28,15 @@ const mainLinks = [
 const realHref = (l) => (l.tab ? pathOf(l.tab) : pathOf('home') + l.href);
 
 function NavLink({ as: Tag = 'a', href, onClick, className = '', linkRef, children, ...rest }) {
+  // viên nền trượt theo link đang rê / focus (ý tưởng "animated background" của motion-primitives)
+  const [hot, setHot] = useState(false);
+  const calm = useReducedMotion();
   return (
     <Tag
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHot(true)}
+      onPointerLeave={() => setHot(false)}
+      onFocus={() => setHot(true)}
+      onBlur={() => setHot(false)}
       ref={linkRef}
       href={Tag === 'a' ? href : undefined}
       type={Tag === 'button' ? 'button' : undefined}
@@ -36,6 +44,7 @@ function NavLink({ as: Tag = 'a', href, onClick, className = '', linkRef, childr
       {...rest}
       className={`nav-link shrink-0 px-3 py-1.5 font-mono text-[13px] text-dim hover:text-amber ${className}`}
     >
+      {hot && <motion.span layoutId="nav-pill" className="nav-pill" aria-hidden="true" transition={{ duration: calm ? 0 : 0.25 }} />}
       <span className="nav-link-text whitespace-nowrap">{children}</span>
     </Tag>
   );

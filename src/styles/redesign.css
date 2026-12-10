@@ -40,3 +40,18 @@
 @keyframes ticker { to { transform: translateX(-50%); } }
 @media (max-width: 700px) { :root[data-skin='zune'] .reveal-name { font-size: 25vw; } }
 @media (prefers-reduced-motion: reduce) { .ticker > div { animation: none; } }
+
+/* navbar */
+.nav-pill { display: none; }
+:root[data-skin='zune'] .nav-link { position: relative; isolation: isolate; border-radius: 99px; }
+:root[data-skin='zune'] .nav-link::before, :root[data-skin='zune'] .nav-link::after { display: none; }
+:root[data-skin='zune'] .nav-link:hover { color: var(--on-pop); }
+:root[data-skin='zune'] .nav-link:focus-visible { color: var(--on-pop); }
+:root[data-skin='zune'] .nav-pill { display: block; position: absolute; inset: 0; z-index: -1; border-radius: 99px; background: var(--pop); }
+:root[data-skin='zune'] .nav-link-text { color: inherit; }
+
+/* trang projects: giữ cấu trúc "console", chỉ đổi hình khối và độ đọc */
+:root[data-skin='zune'] .proj-console { border-radius: 24px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -32px rgb(0 0 0 / 0.5); }
+:root[data-skin='zune'] .proj-row { min-height: 52px; }
+:root[data-skin='zune'] .proj-row-n { visibility: hidden; }
+:root[data-skin='zune'][data-theme='light'] .proj-row-f { color: var(--text); font-weight: 700; }
