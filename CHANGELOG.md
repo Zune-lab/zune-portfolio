@@ -5,6 +5,13 @@ The project follows [Semantic Versioning](https://semver.org/) and [Conventional
 Releases after 1.1.0 are generated automatically by [release-please](https://github.com/googleapis/release-please).
 Design notes live in [docs/DEVLOG.md](./docs/DEVLOG.md).
 
+## [1.1.1](https://github.com/Zune-lab/zune-portfolio/compare/v1.1.0...v1.1.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **android:** resolve Kotlin compile errors ([70824e5](https://github.com/Zune-lab/zune-portfolio/commit/70824e5f57f6c67448c8e741da54f53254179599))
+
 ## [1.1.0](https://github.com/Zune-lab/zune-portfolio/compare/41974bd...v1.1.0) (2026-12-10)
 
 ### Features
