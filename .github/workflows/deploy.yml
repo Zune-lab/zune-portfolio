@@ -4,7 +4,12 @@ on:
   push:
     branches: [main]
     paths-ignore: ['**.md', '.claude/**', '.github/ISSUE_TEMPLATE/**', '.github/pull_request_template.md']
-  workflow_dispatch: # chạy tay trên một commit cũ = rollback
+  workflow_dispatch: # chạy tay trên main
+    inputs:
+      ref:
+        description: 'Rollback: SHA hoặc tag muốn đưa lại lên web (để trống = bản mới nhất)'
+        required: false
+        type: string
 
 # mặc định chỉ đọc; job deploy mới được mở rộng
 permissions:
@@ -22,13 +27,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ inputs.ref || github.sha }}
+      - run: '[ -f .nvmrc ] || echo 24 > .nvmrc' # commit cũ chưa có .nvmrc
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npm run check:skins
+      - run: npm run check:skins --if-present
       - run: npm run build
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

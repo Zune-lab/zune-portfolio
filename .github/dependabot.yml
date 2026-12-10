@@ -26,3 +26,15 @@ updates:
     groups:
       actions:
         patterns: ['*']
+
+  - package-ecosystem: gradle
+    directory: /mobile/android
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: 'chore(deps)'
+    groups:
+      android:
+        patterns: ['*']

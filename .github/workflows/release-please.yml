@@ -1,7 +1,7 @@
 name: Release
 
-# Giữ một "Release PR" luôn mở, tự cập nhật RELEASES.md + package.json từ Conventional Commits.
-# Gộp PR đó = tạo tag + GitHub Release. CHANGELOG.md (nhật ký thiết kế viết tay) không bị đụng tới.
+# Giữ một "Release PR" luôn mở, tự cập nhật CHANGELOG.md + package.json từ Conventional Commits.
+# Gộp PR đó = tạo tag + GitHub Release. Nhật ký viết tay ở docs/DEVLOG.md không bị đụng tới.
 on:
   push:
     branches: [main]
@@ -25,5 +25,7 @@ jobs:
     steps:
       - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
+          # tuỳ chọn: PAT riêng để PR phát hành tự chạy các check
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
