@@ -1,5 +1,5 @@
 .nh-hero { min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; }
-.nh-hero h1 { margin: 0; font: 800 clamp(52px, 11vw, 148px)/0.95 var(--display, var(--f-mono)); letter-spacing: -0.04em; display: flex; flex-wrap: wrap; column-gap: 0.25em; }
+.nh-hero h1 { margin: 0; font: 800 clamp(46px, 11vw, 148px)/0.95 var(--display, var(--f-mono)); letter-spacing: -0.04em; display: flex; flex-wrap: wrap; column-gap: 0.25em; }
 .nh-mask { display: inline-block; overflow: hidden; padding-bottom: 0.1em; }
 .nh-mask > span { display: inline-block; }
 .nh-who { color: var(--text-dim); font-size: 18px; margin: 0; }

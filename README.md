@@ -166,3 +166,15 @@ Quy ước: mỗi lần làm gì hoặc học được gì thì ghi thêm vào �
 **Chưa làm**
 - Chưa kiểm tra bằng mắt trên máy tính và điện thoại.
 - Các game bên trong lab giữ nguyên.
+
+### 2026-12-10: xem thử trên trình duyệt (v10)
+
+**Đã làm**
+- Chụp trang chủ, projects, about, lab trên Chromium (khung máy tính và 390px). Không thấy lỗi JavaScript hay cuộn ngang.
+- Giảm cỡ chữ hero tối thiểu để trên điện thoại không còn rớt thành 3 dòng.
+
+**Đã học**
+- Build qua chưa đủ: lỗi xuống dòng chỉ thấy khi nhìn màn hình thật.
+
+**Chưa làm**
+- Chưa thử trên Safari / iPhone thật, và chưa thấy phông Bricolage (máy thử không tải được Google Fonts).
