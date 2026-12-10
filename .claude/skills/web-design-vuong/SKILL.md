@@ -100,3 +100,8 @@ Test: if swapping in another name leaves the page just as fitting, it is a templ
 - https://github.com/ibelick/ui-skills (MIT)
 - https://github.com/emilkowalski/skills (choreograph, gestures, improve-animations; browse via ui-skills.com)
 - https://www.awwwards.com/websites/portfolio/ (portfolio winners; read the Elements and Score sections of a site page)
+
+## Navbar
+- No border on every link: one soft pill that slides to the hovered/focused link; only the back button is solid.
+- Small icons move one part, only on hover/focus, and stop under reduced motion.
+- Page change: old content leaves fast (140ms), new content rises with slight scale and blur (340ms).

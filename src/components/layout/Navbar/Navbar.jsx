@@ -27,7 +27,18 @@ const mainLinks = [
 // Nhờ vậy Ctrl+click / chuột giữa / "mở trong tab mới" ra đúng trang, không chỉ #about.
 const realHref = (l) => (l.tab ? pathOf(l.tab) : pathOf('home') + l.href);
 
-function NavLink({ as: Tag = 'a', href, onClick, className = '', linkRef, children, ...rest }) {
+// icon tự vẽ, chỉ động khi rê/focus (ý tưởng từ itshover; không chép code)
+const ICONS = {
+  about: <><circle className="i-a" cx="12" cy="8" r="4" /><path d="M4 21c1-8 15-8 16 0" /></>,
+  projects: <><path d="M3 19V5h6l2 3h10v11z" /><path className="i-a" d="M3 11h18" /></>,
+  lab: <><path d="M9 3h6M10 3v6l-6 11h16l-6-11V3" /><circle className="i-a" cx="12" cy="16" r="1" /></>,
+  contact: <path className="i-a" d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />,
+};
+const navIcon = (id) => (
+  <svg className={`nav-ico ico-${id}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[id]}</svg>
+);
+
+function NavLink({ as: Tag = 'a', href, onClick, className = '', linkRef, icon, children, ...rest }) {
   // viên nền trượt theo link đang rê / focus (ý tưởng "animated background" của motion-primitives)
   const [hot, setHot] = useState(false);
   const calm = useReducedMotion();
@@ -45,7 +56,7 @@ function NavLink({ as: Tag = 'a', href, onClick, className = '', linkRef, childr
       className={`nav-link shrink-0 px-3 py-1.5 font-mono text-[13px] text-dim hover:text-amber ${className}`}
     >
       {hot && <motion.span layoutId="nav-pill" className="nav-pill" aria-hidden="true" transition={{ duration: calm ? 0 : 0.25 }} />}
-      <span className="nav-link-text whitespace-nowrap">{children}</span>
+      <span className="nav-link-text whitespace-nowrap">{icon}{children}</span>
     </Tag>
   );
 }
@@ -441,6 +452,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenSkins, view, onNavi
               {mainLinks.map((l) => (
                 <NavLink
                   key={l.href}
+                  icon={navIcon(l.tab || 'contact')}
                   href={realHref(l)}
                   onClick={clickMain(l)}
                 >

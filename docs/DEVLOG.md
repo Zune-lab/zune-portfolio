@@ -3,6 +3,14 @@
 Ghi chép tay: làm gì, học được gì, còn thiếu gì. Danh sách thay đổi theo phiên bản nằm ở [CHANGELOG.md](../CHANGELOG.md).
 Các số v1, v2... ở đây là lượt thiết kế, không phải số phiên bản phát hành.
 
+## 2026-12-10: navbar và chuyển trang
+
+**Đã làm**
+- Bỏ viền vàng quanh từng link, thêm icon tự vẽ, viên nền mềm; chuyển trang có thêm scale và blur nhẹ; intro có thêm màn màu nhấn.
+
+**Chưa làm**
+- Chỉ xem trên Chromium; chưa thử Safari và điện thoại thật.
+
 ## 2026-12-10: changelog tự động
 
 **Đã làm**

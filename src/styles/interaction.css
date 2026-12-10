@@ -7,9 +7,9 @@ html[data-nav='back'] { --pt-y: -12px; }
 /* không để nhóm tự co giãn từ kích thước trang cũ sang trang mới (trang dài ngắn khác nhau sẽ bị méo) */
 html[data-nav]::view-transition-group(page) { animation: none; }
 html[data-nav]::view-transition-old(page) { animation: pt-out 140ms var(--ease) both; }
-html[data-nav]::view-transition-new(page) { animation: pt-in 280ms var(--ease) 70ms both; }
-@keyframes pt-out { to { opacity: 0; transform: translateY(calc(var(--pt-y) * -0.4)); } }
-@keyframes pt-in { from { opacity: 0; transform: translateY(var(--pt-y)); } }
+html[data-nav]::view-transition-new(page) { animation: pt-in 340ms var(--ease) 80ms both; }
+@keyframes pt-out { to { opacity: 0; transform: translateY(calc(var(--pt-y) * -0.4)) scale(0.99); } }
+@keyframes pt-in { from { opacity: 0; transform: translateY(calc(var(--pt-y) * 2)) scale(0.985); filter: blur(4px); } }
 @media (prefers-reduced-motion: reduce) {
   html[data-nav]::view-transition-old(page), html[data-nav]::view-transition-new(page) { animation: none; }
 }
