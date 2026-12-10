@@ -1,7 +1,7 @@
 {
   "name": "zune-portfolio",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Zune's personal portfolio: a terminal / code-editor styled site built with React + Tailwind",
   "author": {
     "name": "Zune",
@@ -34,19 +34,19 @@
   "dependencies": {
     "matter-js": "^0.20.0",
     "motion": "^15.0.2",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@tailwindcss/vite": "^4.3.3",
-    "@vitejs/plugin-react": "^6.1.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.12.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.13.0",
-    "playwright-core": "1.65.0",
+    "globals": "^17.15.0",
+    "playwright-core": "1.65.2",
     "tailwindcss": "^4.3.3",
-    "vite": "^8.3.2"
+    "vite": "^8.4.1"
   },
   "prettier": {
     "singleQuote": true,
