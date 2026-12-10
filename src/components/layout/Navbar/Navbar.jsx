@@ -56,7 +56,7 @@ function NavLink({ as: Tag = 'a', href, onClick, className = '', linkRef, icon, 
       className={`nav-link shrink-0 px-3 py-1.5 font-mono text-[13px] text-dim hover:text-amber ${className}`}
     >
       {hot && <motion.span layoutId="nav-pill" className="nav-pill" aria-hidden="true" transition={{ duration: calm ? 0 : 0.25 }} />}
-      <span className="nav-link-text whitespace-nowrap">{icon}{children}</span>
+      <span className="nav-link-text whitespace-nowrap">{icon}<span className="nav-roll">{children}</span></span>
     </Tag>
   );
 }

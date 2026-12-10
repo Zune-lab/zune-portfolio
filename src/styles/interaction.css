@@ -1,18 +1,29 @@
 /* Chuyển trang + nút chuyển trang. Chỉ animate transform/opacity; một easing chung với phần còn lại (--ease). */
 
-/* ---- chuyển trang (lib/pageTransition.js): <main> cũ mờ ra nhanh, trang mới trồi lên chồng lên đoạn cuối ---- */
-html[data-nav] main { view-transition-name: page; }
-html[data-nav='forward'] { --pt-y: 12px; }
-html[data-nav='back'] { --pt-y: -12px; }
-/* không để nhóm tự co giãn từ kích thước trang cũ sang trang mới (trang dài ngắn khác nhau sẽ bị méo) */
-html[data-nav]::view-transition-group(page) { animation: none; }
-html[data-nav]::view-transition-old(page) { animation: pt-out 140ms var(--ease) both; }
-html[data-nav]::view-transition-new(page) { animation: pt-in 340ms var(--ease) 80ms both; }
-@keyframes pt-out { to { opacity: 0; transform: translateY(calc(var(--pt-y) * -0.4)) scale(0.99); } }
-@keyframes pt-in { from { opacity: 0; transform: translateY(calc(var(--pt-y) * 2)) scale(0.985); filter: blur(4px); } }
-@media (prefers-reduced-motion: reduce) {
-  html[data-nav]::view-transition-old(page), html[data-nav]::view-transition-new(page) { animation: none; }
+/* ---- chuyển trang "cửa chớp" (lib/pageTransition.js) ---- */
+.pt-curtain { position: fixed; inset: 0; z-index: 9999; display: grid; grid-template-columns: repeat(5, 1fr); overflow: hidden; }
+.pt-curtain i { background: var(--amber); margin-right: -1px; transform: translateY(101%); }
+
+/* ---- navbar: chữ lăn khi rê/focus ---- */
+:root[data-skin='zune'] .nav-link-text { display: inline-block; overflow: hidden; height: 1.5em; line-height: 1.5em; vertical-align: middle; }
+:root[data-skin='zune'] .nav-roll { display: inline-block; text-shadow: 0 1.5em currentColor; transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1); }
+:root[data-skin='zune'] .nav-link:is(:hover, :focus-visible) .nav-roll { transform: translateY(-1.5em); }
+:root[data-skin='zune'] .nav-link .nav-pill { background: var(--amber); box-shadow: none; }
+:root[data-skin='zune'] .nav-link:is(:hover, :focus-visible) { color: var(--on-amber); }
+
+/* ---- nút chính: màu tràn lên từ đáy, bo tròn rồi phẳng ---- */
+:is(.nh-more, .nh-cta, .hero-link) { position: relative; isolation: isolate; overflow: hidden; }
+:is(.nh-more, .nh-cta, .hero-link)::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--text); pointer-events: none;
+  clip-path: circle(0% at 50% 120%); transition: clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1);
 }
+:is(.nh-more, .nh-cta, .hero-link):focus-visible::after { clip-path: circle(150% at 50% 120%); }
+:is(.nh-more, .nh-cta, .hero-link):focus-visible { color: var(--bg) !important; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.nh-more, .nh-cta, .hero-link):hover::after { clip-path: circle(150% at 50% 120%); }
+  :is(.nh-more, .nh-cta, .hero-link):hover { color: var(--bg) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .nav-roll, :is(.nh-more, .nh-cta, .hero-link)::after { transition: none !important; } }
 
 /* ---- "See all projects": nút chuyển trang dạng pill, mũi tên đẩy nhẹ khi rê/focus (cùng ngôn ngữ với nút View projects) ---- */
 .nh-more {

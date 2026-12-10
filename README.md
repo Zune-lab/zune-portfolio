@@ -108,9 +108,12 @@ No code was copied from these sites; each effect is written for this project. Ch
 - **Press feedback** on every main button and link comes from one small module, `src/lib/press.js` (scale 0.96, cards 0.985, 90 ms in, eased back out).
 - **Page-switch buttons** share one look: the hero button, the "See all projects" pill and the navbar pill all use accent border, an arrow that nudges on hover/focus, and the same easing.
 
-## Navbar and icons
+## Navigation and motion
 
-Links are borderless; a single soft pill follows the pointer or focus. Each link has a small hand-drawn icon that moves on hover or focus (idea from itshover, no code copied).
+- Page change: a five-bar shutter (`src/lib/pageTransition.js`), reversed on the way back.
+- Navbar: one solid pill follows hover/focus, labels roll, icons move.
+- Main buttons: colour floods up from the bottom.
+- All of it respects reduced motion. Research notes: `.claude/skills/web-design-vuong/SKILL.md`.
 
 ## CI/CD
 
