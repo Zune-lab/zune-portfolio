@@ -16,6 +16,8 @@ import { storageSet } from './lib/storage.js';
 import { storageKey } from './config/site.js';
 import { canHover, prefersReducedMotion } from './lib/env.js';
 import { timeOfDay } from './lib/siteTime.js';
+import { pageTransition } from './lib/pageTransition.js';
+import { startPressFeedback } from './lib/press.js';
 import { pausableInterval } from './lib/timers.js';
 import { syncThemeColor, syncThemeNow } from './lib/themeSync.js';
 import { forcedTheme, refreshAuto, rememberTheme, skinToast, subscribeSkin } from './lib/skin.js';
@@ -25,9 +27,9 @@ import Cameo from './components/layout/Cameo/Cameo.jsx';
 import SkinPalette from './components/layout/Skin/SkinPalette.jsx';
 import SkinToast from './components/layout/Skin/SkinToast.jsx';
 
-// bao lâu thì hiện Loader khi chuyển tab (chỉ để người dùng kịp thấy hiệu
-// ứng — bản thân việc đổi view là tức thì, không có gì thật sự cần tải)
-const TAB_LOADER_MS = 450;
+// Chuyển trang đổi NGAY khi mã của trang đích đã tải xong (thường là tức thì vì đã preload), bằng view transition mờ/trồi.
+// Loader chỉ hiện khi việc tải thật sự chậm hơn ngần này (mạng yếu), thay vì bắt người dùng chờ giả mỗi lần bấm.
+const LOADER_AFTER_MS = 200;
 
 export default function App() {
   const [theme, setTheme] = useState(
@@ -38,7 +40,8 @@ export default function App() {
   const [pendingScroll, setPendingScroll] = useState(null); // string selector | number Y | null
   const [isLoading, setIsLoading] = useState(false);
   const savedHomeScroll = useRef(0);
-  const navTimer = useRef(0);
+  const navTimer = useRef(0); // timer hiện Loader khi tải chậm
+  const navToken = useRef(0); // mỗi lượt chuyển trang một số; bấm tiếp thì lượt cũ bị bỏ
   const glowRef = useRef(null);
   const themeTimer = useRef(0);
   const mainRef = useRef(null);
@@ -48,6 +51,9 @@ export default function App() {
 
   // lắc chuột mạnh thì nhân vật giật mình (lib/shake.js kêu 'shake' trên bus phản ứng)
   useEffect(() => startShakeWatch(), []);
+
+  // co nhẹ khi nhấn cho mọi nút/link chính (lib/press.js)
+  useEffect(() => startPressFeedback(), []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -194,55 +200,60 @@ export default function App() {
   // '#contact' khi bấm link nhảy thẳng). Không truyền thì:
   //  - về 'home': khôi phục đúng vị trí đã cuộn trước khi rời trang chính
   //  - sang tab khác: luôn bắt đầu từ đầu trang
-  // Mọi lần chuyển tab đều hiện Loader trong TAB_LOADER_MS trước khi đổi
-  // nội dung — trừ lần load trang chính đầu tiên, đã có Preloader riêng.
+  // Đổi trang: tải trước mã trang đích, xong là đổi ngay bằng view transition (lib/pageTransition.js).
+  // Chỉ khi tải chậm hơn LOADER_AFTER_MS mới hiện Loader. Lần load trang chính đầu tiên đã có Preloader riêng.
   // push=false khi chuyển do nút Back/Forward (URL đã đúng sẵn, không ghi thêm lịch sử).
-  // Bấm liên tiếp nhiều tab: huỷ lượt chờ trước, chỉ giữ đích cuối cùng (trước đây các lượt
-  // chồng nhau, loader tắt sớm và pushState bị ghi nhiều lần). Bấm lại đúng trang đang đứng
+  // Bấm liên tiếp nhiều tab: lượt trước bị bỏ (navToken), chỉ giữ đích cuối cùng. Bấm lại đúng trang đang đứng
   // trong lúc đang chờ thì coi như huỷ chuyển trang.
   const goTo = (nextView, scrollTarget, push = true) => {
-    const pending = navTimer.current;
-    window.clearTimeout(pending);
+    const token = ++navToken.current;
+    window.clearTimeout(navTimer.current);
     navTimer.current = 0;
     if (nextView === viewRef.current) {
-      if (pending) setIsLoading(false);
+      setIsLoading(false);
       return;
     }
 
-    // đổi mục trong cùng 1 trang (vd lưới lab <-> lab/snake): chuyển ngay, không hiện Loader
+    // đổi mục trong cùng 1 trang (vd lưới lab <-> lab/snake): chuyển ngay, không cần Loader dù chậm
     const sameTab = nextView !== 'home' && viewRef.current !== 'home' && topOf(nextView) === topOf(viewRef.current);
-    if (!sameTab && !prefersReducedMotion()) setIsLoading(true);
-    // start downloading the target page's code right away; the swap waits for BOTH the loader time and the chunk
-    // (a failed preload is ignored here: the ErrorBoundary shows the retry UI once the page tries to render)
+    // start downloading the target page's code right away; a failed preload is ignored here: the ErrorBoundary shows the retry UI once the page tries to render
     const preloaded = pageOfView(nextView)?.preload?.().catch(() => {});
+    const dir = nextView === 'home' ? 'back' : 'forward';
+
     const swap = () => {
+      if (navToken.current !== token) return; // đã có lượt bấm mới hơn
+      window.clearTimeout(navTimer.current);
       navTimer.current = 0;
-      if (viewRef.current === 'home' && nextView !== 'home') {
+      const from = viewRef.current;
+      if (from === 'home' && nextView !== 'home') {
         savedHomeScroll.current = window.scrollY;
       }
       if (push) {
         // về home kèm mục (vd '#contact') vẫn cuộn tới đó nhưng URL giữ sạch, không thêm #anchor
-        history.pushState({ from: viewRef.current }, '', pathOf(nextView)); // `from`: để nút back của Navbar biết có lùi thật được không
+        history.pushState({ from }, '', pathOf(nextView)); // `from`: để nút back của Navbar biết có lùi thật được không
       }
-      setView(nextView);
+      const apply = () => {
+        setView(nextView);
+        setIsLoading(false);
+        if (nextView === 'home') {
+          setPendingScroll(scrollTarget ?? savedHomeScroll.current);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+      };
+      // đổi mục trong cùng trang thì giữ nguyên (không mờ cả trang); chuyển sang trang khác thì có view transition
+      if (sameTab) apply();
+      else pageTransition(apply, dir);
       emitReaction('navigate', nextView);
-      if (nextView === 'home') {
-        setPendingScroll(scrollTarget ?? savedHomeScroll.current);
-      } else {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
-      setIsLoading(false);
     };
-    const wait = sameTab || prefersReducedMotion() ? 0 : TAB_LOADER_MS;
-    const id = window.setTimeout(() => {
-      // a newer click replaced this navigation while the chunk was downloading -> drop this one
-      if (navTimer.current !== id) return;
-      if (!preloaded) return swap();
-      preloaded.then(() => {
-        if (navTimer.current === id) swap();
-      });
-    }, wait);
-    navTimer.current = id;
+
+    if (!preloaded) return swap();
+    if (!sameTab && !prefersReducedMotion()) {
+      navTimer.current = window.setTimeout(() => {
+        if (navToken.current === token) setIsLoading(true);
+      }, LOADER_AFTER_MS);
+    }
+    preloaded.then(swap);
   };
   const handleNavigate = (nextView, scrollTarget) => goTo(nextView, scrollTarget, true);
 

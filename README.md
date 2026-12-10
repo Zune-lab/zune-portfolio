@@ -102,6 +102,12 @@ No code was copied from these sites; each effect is written for this project. Ch
 - **Intro:** a single block changes shape (dot, square, bar, name), then lifts away like a curtain. Click or press Enter to skip. With reduced motion it just fades.
 - **Hero:** the words rise one by one (gaps shrink along the line), the last word gets a block that sweeps in, the intro line and the buttons follow. The "who" line decodes once on load. The main button gives press feedback and the "Say hi" underline draws in from the left on hover. Everything reads its timing from `src/config/intro.js`, so one number moves the whole sequence.
 
+## Page transitions and buttons
+
+- **Changing page** swaps as soon as the next page's code is ready, with a short view transition (old content fades out, new content rises; direction follows forward/back). The loader only appears if loading really takes longer than ~200 ms. Reduced motion or a browser without View Transitions: instant swap. Code: `src/lib/pageTransition.js`, `src/styles/interaction.css`, `goTo` in `src/App.jsx`.
+- **Press feedback** on every main button and link comes from one small module, `src/lib/press.js` (scale 0.96, cards 0.985, 90 ms in, eased back out).
+- **Page-switch buttons** share one look: the hero button, the "See all projects" pill and the navbar pill all use accent border, an arrow that nudges on hover/focus, and the same easing.
+
 ## CI/CD
 
 Everything runs on GitHub Actions (`.github/workflows/`). Locally, `npm run check` does what CI does (lint, skin contrast, build).

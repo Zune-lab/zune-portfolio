@@ -7,7 +7,6 @@
 .nh-art { height: 190px; overflow: hidden; border-radius: 12px; background: var(--inset); }
 .nh-card h3 { display: flex; justify-content: space-between; gap: 8px; margin: 16px 0 6px; font-size: 22px; }
 .nh-card p { margin: 0; color: var(--text-dim); }
-.nh-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px; color: var(--amber); text-decoration: underline; text-underline-offset: 5px; }
 .nh-duo { display: grid; gap: 56px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 .nh-chips { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .nh-chips li { display: flex; border: 1px solid var(--line); border-radius: 99px; }

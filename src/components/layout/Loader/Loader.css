@@ -1,6 +1,6 @@
 /* square-loop loader — chuyển thể từ styled-components gốc.
-   Dùng cho MỌI lúc chuyển trang/tab (about, projects, quay về home...),
-   trừ lần load trang chính đầu tiên (đã có Preloader riêng lo việc đó). */
+   Chỉ hiện khi tải mã của trang đích chậm hơn ~200ms (mạng yếu); bình thường chuyển trang đổi ngay bằng view transition
+   (lib/pageTransition.js). Lần load trang chính đầu tiên đã có Preloader riêng lo việc đó. */
 
 /* No backdrop-filter here on purpose: blurring the whole page behind a full-screen overlay dropped the
    switch to ~23fps in a headless-Chrome test (60fps without it), so the dim is a plain, slightly denser tint. */

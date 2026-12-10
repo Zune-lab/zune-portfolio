@@ -45,7 +45,10 @@ function Work({ onNavigate }) {
             );
           })}
         </ul>
-        <PageLink view="projects" onNavigate={onNavigate} className="nh-more">See all projects</PageLink>
+        <PageLink view="projects" onNavigate={onNavigate} className="nh-more">
+          See all projects
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+        </PageLink>
       </div>
     </section>
   );

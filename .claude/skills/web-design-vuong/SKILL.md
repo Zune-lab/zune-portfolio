@@ -52,6 +52,14 @@ Each line: what it is, then what to take from it.
 - Idle attention loops wait about 2.5 s, repeat rarely, and stop while the user interacts.
 - Reduced motion: drop movement and delays, keep opacity, content appears together.
 
+### Page and view changes (learned from the sources above, second pass)
+- Never make people wait for an animation: swap as soon as the next page's code is ready, wrapped in a view transition (old content fades out ~140 ms, new content rises 12 px over ~280 ms, handoff overlaps). Show a loader only if loading really takes more than ~200 ms.
+- Give the transition direction: going into a page rises from below, going back to home falls from above. Same-page sub-views swap with no transition.
+- Scope `view-transition-name` to the moment of the transition (`html[data-nav] main`), or it breaks other root-level transitions (the skin circle reveal). Disable the group's size morph (`animation: none`) when pages have different heights.
+- Press feedback for every main button/link goes through one place (`src/lib/press.js`, WAAPI on the `scale` property: 0.96 small controls, 0.985 cards, 90 ms in, ease-out back). It does not touch `transform`, so hover and magnetic effects keep working. Do not add `:active` scale rules per component.
+- Magnetic only on the one primary action (motion-primitives uses spring bounce 0; Subframe's note: keep everyday navigation still). Navigation links get the sliding pill and press feedback, not magnetism.
+- A link that changes page and a link that scrolls look the same family: pill, accent border, arrow that nudges 4 px on hover/focus.
+
 ### Gestures and press feedback
 - Main button: scale to 0.97 for ~100 ms on press (not a spring), focus ring stays. Text links: a thin accent line draws from the left on hover/focus (transform only) instead of changing colour.
 - While the pointer is down the element is the finger: 1:1, no spring, no transition, no React state per move. After release, a spring seeded with the release velocity.
