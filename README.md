@@ -89,7 +89,10 @@ The intro and hero were rebuilt after studying these sites. The notes below are 
 | [ui.watermelon.sh](https://ui.watermelon.sh) | Where to browse blocks; the shadcn registry install flow |
 | [kokonutui.com](https://kokonutui.com) | Buttons that give real feedback, quiet cards |
 | [bencho.dev](https://bencho.dev) | Group interactions by gesture; sound is synthesised and off by default |
-| [awwwards.com](https://www.awwwards.com/websites/portfolio/) | One big idea per page, very few colours, a real jury rubric to self-check against |
+| [awwwards.com](https://www.awwwards.com/websites/portfolio/) | One big idea per page, very few colours, a real jury rubric to self-check against. Even winning portfolios score lowest on accessibility (7.0 for Arc's Portfolio), so semantic HTML and focus states are the cheap way to stand out |
+| [uiverse.io](https://uiverse.io) | Small self-contained CSS elements are the right size to adapt, and the creator gets credited |
+| [codrops](https://tympanus.net/codrops/) | Intro and page-transition ideas explained with the reasoning, rebuilt rather than copied |
+| [godly.website](https://godly.website) | A curated gallery to pick a direction from before building anything |
 | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) | Choreography: one lead element, shrinking stagger, one entrance per container |
 
 No code was copied from these sites; each effect is written for this project. Check each library's licence before copying code from it.
@@ -97,7 +100,7 @@ No code was copied from these sites; each effect is written for this project. Ch
 ## Intro and hero
 
 - **Intro:** a single block changes shape (dot, square, bar, name), then lifts away like a curtain. Click or press Enter to skip. With reduced motion it just fades.
-- **Hero:** the words rise one by one (gaps shrink along the line), the last word gets a block that sweeps in, the intro line and the buttons follow. The "who" line decodes once on load. Everything reads its timing from `src/config/intro.js`, so one number moves the whole sequence.
+- **Hero:** the words rise one by one (gaps shrink along the line), the last word gets a block that sweeps in, the intro line and the buttons follow. The "who" line decodes once on load. The main button gives press feedback and the "Say hi" underline draws in from the left on hover. Everything reads its timing from `src/config/intro.js`, so one number moves the whole sequence.
 
 ## CI/CD
 

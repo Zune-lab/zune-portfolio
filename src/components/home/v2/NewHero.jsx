@@ -53,7 +53,8 @@ function Magnetic({ children, ...rest }) {
   };
   const reset = () => { x.set(0); y.set(0); };
   return (
-    <motion.a style={{ x: sx, y: sy }} onPointerMove={move} onPointerLeave={reset} className="nh-cta" initial="rest" whileHover="on" whileFocus="on" {...rest}>
+    <motion.a style={{ x: sx, y: sy }} onPointerMove={move} onPointerLeave={reset} className="nh-cta" initial="rest" whileHover="on" whileFocus="on"
+      whileTap={calm ? undefined : { scale: 0.97, transition: { duration: 0.1, ease: [0.23, 1, 0.32, 1] } }} {...rest}>
       <span>{children}</span>
       <motion.svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true"
         variants={{ rest: { y: 0 }, on: { y: [0, 5, 0] } }} transition={{ duration: 0.5, ease: EASE }}>
@@ -67,16 +68,19 @@ export default function NewHero() {
   const start = INTRO.heroStart;
   const who = useScrambleOnce(`${site.realName}, ${site.role}`, (start - 0.1) * 1000);
   const rootRef = useRef(null);
+  const glowRef = useRef(null);
 
   // ánh đèn nhẹ theo con trỏ phía sau chữ (spotlight): chỉ chuột, chỉ ghi biến CSS (không render lại React)
   useEffect(() => {
     const el = rootRef.current;
-    if (!el || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const glow = glowRef.current;
+    if (!el || !glow || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     let raf = 0;
     const onMove = (e) => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const r = el.getBoundingClientRect();
+        // toạ độ tính theo chính lớp ánh đèn (rộng hơn khung hero) để vệt sáng không bị cắt ở mép khung
+        const r = glow.getBoundingClientRect();
         el.style.setProperty('--sx', `${e.clientX - r.left}px`);
         el.style.setProperty('--sy', `${e.clientY - r.top}px`);
       });
@@ -92,6 +96,7 @@ export default function NewHero() {
 
   return (
     <header ref={rootRef} className={`${WRAP} nh-hero`}>
+      <span ref={glowRef} className="nh-glow" aria-hidden="true" />
       <p className="nh-who" aria-label={`${site.realName}, ${site.role}`}>
         <span aria-hidden="true">{who || '\u00a0'}</span>
       </p>
@@ -119,7 +124,7 @@ export default function NewHero() {
       <motion.div className="nh-actions" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
         transition={{ delay: start + 0.6, duration: 0.5, ease: EASE }}>
         <Magnetic href="#featured" onClick={toWork}>View projects</Magnetic>
-        <a className="nh-ghost" href="#contact">Say hi</a>
+        <a className="nh-ghost" href="#contact"><span>Say hi</span></a>
       </motion.div>
 
       <motion.span className="nh-scroll" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }}

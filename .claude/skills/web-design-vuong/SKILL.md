@@ -20,7 +20,7 @@ Distilled in new wording from the sources listed at the end. The user's own word
 - A pop colour must contrast with what it sits on: cyan works on black, not on yellow.
 - Check every text/background pair (4.5:1) before shipping.
 
-## Reference sites (checked 2026-12-10; ideas only, check the licence before copying code)
+## Reference sites (checked 2026-12-10, second pass added uiverse, codrops, godly, fresh awwwards; ideas only, check the licence before copying code)
 Each line: what it is, then what to take from it.
 - **prompt-motion.com** (gallery of Claude-made motion videos, each with its prompt). Take: direct motion like a film, in beats on one timeline, scenes with no magic numbers. Prompts that work say "fast and smooth, not bouncy", name a style instead of describing it, and ask to check first/middle/last frame for clipped text.
 - **itshover.com** (263 icons, React + Motion; MIT per its repo, one mirror says Apache 2.0, check). Take: an icon moves only on hover, focus or press, drawn with strokes (draw / nudge), never a loop. Each icon exposes start/stop so a parent card can drive it.
@@ -29,6 +29,10 @@ Each line: what it is, then what to take from it.
 - **kokonutui.com** (100+ free components, MIT, plus a paid Pro). Take: buttons with real feedback (hold, slide to confirm), cards that are alive but quiet, AI-style inputs.
 - **bencho.dev** (44 free blocks, 24 synthesised sounds, MIT; Pro blocks, name and photos not covered). Take: group by gesture (slide, hover, drag, press, type, swipe); sounds come from Web Audio with no audio files; keep sound off by default.
 - **awwwards.com** (SOTD / portfolios; jury scores Design 40, Usability 30, Creativity 20, Content 10; Developer Award adds semantics, animation, accessibility, performance, responsive, markup). Take: one big idea per site (a VHS tape slider, a single 2-colour palette #fff/#111), real 404 and page transitions, content that is specific. Never copy a site; copy the level of commitment.
+- **uiverse.io** (community library of 3,500+ CSS/HTML elements, copy as code or into Figma, Tailwind supported; its `galaxy` repo archives them under MIT; asks for credit to the creator and Uiverse). A newer paid line, Uiverse Design, ships templates with a DESIGN.md so an agent follows the style. Take: small self-contained CSS elements (switch, loader, button) are the right size to adapt; always credit the author (the flashlight switch, loader and back-to-top here already do).
+- **codrops (tympanus.net/codrops, github.com/codrops)** (tutorial + demo pairs; demos are MIT unless a demo says otherwise, some older ones say "free to build on, do not republish as-is"; check each README). Take: intro animations, kinetic-type page transitions, hover grids, scroll text highlights; read the article for the *why*, rebuild it, keep the demo out of the repo.
+- **godly.website** (hand-curated gallery by Rejiggle since 2021, bold and experimental work). **siteinspire, land-book, saaspo, onepagelove** are the same kind of galleries (layouts, not code). Take: use them to find a *direction* before building (look for 3 sites, name what they share), never to copy a layout.
+- **awwwards, fresh read (Dec 2026)**. Recent SOTDs: Griflan Labs (9 Dec, 7.47), Continuance, premotio, Monet 100, PDA Architecture, Garcy Studio. Portfolio winners: Arc's Portfolio (7.26; its Developer Award breakdown is Animations 8.4, Responsive 7.8, WPO 7.8, Markup 7.4, Semantics 7.2, **Accessibility 7.0**). Take: even winners are weakest on accessibility and semantics, so real semantic HTML, focus states and reduced motion are the cheapest way to stand out. Their per-site "Elements" list (page transition, 404, scroll profile) is a good checklist of what jurors single out.
 - **emilkowalski skills on ui-skills.com** (choreograph, gestures, improve-animations). Take: see "Choreography" below.
 - **React Bits, Magic UI, Aceternity, Cult UI** (showpiece effects; Aceternity's licence page needs a check). Animate UI (everyday controls). Use one effect from them, not five.
 
@@ -49,6 +53,7 @@ Each line: what it is, then what to take from it.
 - Reduced motion: drop movement and delays, keep opacity, content appears together.
 
 ### Gestures and press feedback
+- Main button: scale to 0.97 for ~100 ms on press (not a spring), focus ring stays. Text links: a thin accent line draws from the left on hover/focus (transform only) instead of changing colour.
 - While the pointer is down the element is the finger: 1:1, no spring, no transition, no React state per move. After release, a spring seeded with the release velocity.
 - Dismiss on distance OR velocity. Bounce only at the end of a drag, 0.1-0.3, none for button clicks.
 - Hold-to-confirm uses `linear` for the hold and a fast ease-out for cancel.
