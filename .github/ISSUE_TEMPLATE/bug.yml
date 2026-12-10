@@ -1,0 +1,16 @@
+name: Bug
+description: Something looks or behaves wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page and device
+      placeholder: "e.g. /projects on iPhone Safari, dark theme"

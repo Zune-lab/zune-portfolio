@@ -1,0 +1,14 @@
+.nh-title { font: 800 clamp(32px, 5vw, 60px)/1.05 var(--display, var(--f-mono)); letter-spacing: -0.03em; margin: 0 0 28px; }
+.nh-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.nh-grid li { display: flex; }
+.nh-card { position: relative; flex: 1; padding: 20px; border-radius: 20px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+.nh-card > :not(.nh-hl) { position: relative; }
+.nh-hl { position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 3px var(--amber); pointer-events: none; }
+.nh-art { height: 190px; overflow: hidden; border-radius: 12px; background: var(--inset); }
+.nh-card h3 { display: flex; justify-content: space-between; gap: 8px; margin: 16px 0 6px; font-size: 22px; }
+.nh-card p { margin: 0; color: var(--text-dim); }
+.nh-duo { display: grid; gap: 56px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.nh-chips { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.nh-chips li { display: flex; border: 1px solid var(--line); border-radius: 99px; }
+.nh-chips li, .nh-chips a { min-height: 44px; align-items: center; }
+.nh-chips li:not(:has(a)), .nh-chips a { display: inline-flex; padding: 0 16px; }

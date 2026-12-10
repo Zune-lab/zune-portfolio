@@ -1,0 +1,33 @@
+.hero-reveal { touch-action: pan-y; }
+.reveal-layer { position: absolute; inset: 0; overflow: hidden; color: var(--amber); }
+.reveal-alt { background: var(--amber); color: var(--on-amber); clip-path: circle(0); pointer-events: none; }
+.reveal-name {
+  position: absolute; top: 40%; left: 0; right: 0; translate: 0 -50%;
+  text-align: center; text-transform: uppercase; white-space: nowrap;
+  font: 900 18vw/0.85 Anybody, var(--f-mono); font-stretch: 150%; letter-spacing: -0.03em;
+}
+.reveal-outline { color: transparent; -webkit-text-stroke: 2px var(--text); }
+.reveal-alt .reveal-outline { -webkit-text-stroke-color: var(--on-amber); }
+.reveal-face {
+  position: absolute; bottom: 0; left: 50%; translate: -50% 0;
+  height: 66%; aspect-ratio: 3 / 4; overflow: hidden;
+  border-radius: 50% 50% 0 0; background: var(--panel); fill: var(--text-dim);
+}
+.reveal-alt .reveal-face { background: var(--on-amber); fill: var(--amber); }
+.reveal-face > * { width: 100%; height: 100%; object-fit: cover; }
+.reveal-note { position: absolute; right: 5vw; top: 8%; rotate: -6deg; font-size: clamp(18px, 2.6vw, 34px); }
+.reveal-intro {
+  position: absolute; left: 4vw; bottom: 32px; z-index: 2; max-width: 280px;
+  padding: 16px; border-radius: 14px; background: var(--bg); color: var(--text); line-height: 1.5;
+}
+.reveal-intro div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.reveal-intro button { min-height: 44px; padding: 0 16px; border: 2px solid var(--text); border-radius: 99px; }
+.reveal-intro .reveal-main { background: var(--amber); border-color: var(--amber); color: var(--on-amber); font-weight: 700; }
+.reveal-intro button:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .reveal-name { top: 24%; font-size: 21vw; }
+  .reveal-outline { -webkit-text-stroke-width: 1px; }
+  .reveal-face { height: 62%; }
+  .reveal-intro { left: 0; right: 0; bottom: 0; max-width: none; border-radius: 14px 14px 0 0; }
+}

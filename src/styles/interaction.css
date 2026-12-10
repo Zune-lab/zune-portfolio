@@ -1,0 +1,29 @@
+/* Chuyển trang + nút chuyển trang. Chỉ animate transform/opacity; một easing chung với phần còn lại (--ease). */
+
+/* ---- chuyển trang (lib/pageTransition.js): <main> cũ mờ ra nhanh, trang mới trồi lên chồng lên đoạn cuối ---- */
+html[data-nav] main { view-transition-name: page; }
+html[data-nav='forward'] { --pt-y: 12px; }
+html[data-nav='back'] { --pt-y: -12px; }
+/* không để nhóm tự co giãn từ kích thước trang cũ sang trang mới (trang dài ngắn khác nhau sẽ bị méo) */
+html[data-nav]::view-transition-group(page) { animation: none; }
+html[data-nav]::view-transition-old(page) { animation: pt-out 140ms var(--ease) both; }
+html[data-nav]::view-transition-new(page) { animation: pt-in 280ms var(--ease) 70ms both; }
+@keyframes pt-out { to { opacity: 0; transform: translateY(calc(var(--pt-y) * -0.4)); } }
+@keyframes pt-in { from { opacity: 0; transform: translateY(var(--pt-y)); } }
+@media (prefers-reduced-motion: reduce) {
+  html[data-nav]::view-transition-old(page), html[data-nav]::view-transition-new(page) { animation: none; }
+}
+
+/* ---- "See all projects": nút chuyển trang dạng pill, mũi tên đẩy nhẹ khi rê/focus (cùng ngôn ngữ với nút View projects) ---- */
+.nh-more {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; margin-top: 24px;
+  border: 2px solid var(--amber); border-radius: 99px; color: var(--amber); font-weight: 700; text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.nh-more svg { flex: none; transition: transform 0.35s var(--ease); }
+.nh-more:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .nh-more:hover { background: var(--amber); color: var(--on-amber, var(--bg)); }
+  .nh-more:hover svg { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) { .nh-more svg { transition: none; } }

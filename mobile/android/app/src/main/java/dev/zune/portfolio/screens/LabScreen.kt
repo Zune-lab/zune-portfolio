@@ -23,6 +23,8 @@ import dev.zune.portfolio.games.MemoryMatchGame
 import dev.zune.portfolio.games.SnakeGame
 import dev.zune.portfolio.core.LabKind
 import dev.zune.portfolio.core.theme
+import dev.zune.portfolio.creatures.makeMoths
+import dev.zune.portfolio.creatures.makeReptile
 import dev.zune.portfolio.ui.Body
 import dev.zune.portfolio.ui.Chip
 import dev.zune.portfolio.ui.Flow
@@ -60,8 +62,8 @@ fun LabScreen() {
                 "snake" -> SnakeGame()
                 "bug-squash" -> BugSquashGame()
                 "memory-match" -> MemoryMatchGame()
-                "reptile" -> dev.zune.portfolio.creatures.CreatureStage(dev.zune.portfolio.creatures::makeReptile)
-                "moths" -> dev.zune.portfolio.creatures.CreatureStage(dev.zune.portfolio.creatures::makeMoths)
+                "reptile" -> dev.zune.portfolio.creatures.CreatureStage(::makeReptile)
+                "moths" -> dev.zune.portfolio.creatures.CreatureStage(::makeMoths)
                 "banner-maker" -> dev.zune.portfolio.banner.BannerMakerScreen()
                 "cat" -> dev.zune.portfolio.creatures.CatToy()
             }

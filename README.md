@@ -76,3 +76,59 @@ Many of the small effects on the site are inspired by and adapted from [uiverse.
 - **Personal content** (name, signature, texts about me, journey log, links, photos) is **not** licensed for reuse, see [NOTICE.md](./NOTICE.md).
 - If you use this as a template, please replace everything personal with your own, and don't present this work as yours.
 - Original repository: https://github.com/Zune-lab/zune-portfolio, the commit history there is the record of authorship.
+
+## Design references
+
+The intro and hero were rebuilt after studying these sites. The notes below are the ideas I took, in my own words; the full rules live in `.claude/skills/web-design-vuong/SKILL.md`.
+
+| Source | What I took |
+|---|---|
+| [prompt-motion.com](https://www.prompt-motion.com) | Direct motion like a film: beats on one timeline (`src/config/intro.js`), fast and smooth, never bouncy |
+| [itshover.com](https://www.itshover.com) | Icons that only move on hover, focus or press (the arrow in the main button redraws itself) |
+| [motion-primitives.com](https://motion-primitives.com) | Text scramble, magnetic button, cursor spotlight |
+| [ui.watermelon.sh](https://ui.watermelon.sh) | Where to browse blocks; the shadcn registry install flow |
+| [kokonutui.com](https://kokonutui.com) | Buttons that give real feedback, quiet cards |
+| [bencho.dev](https://bencho.dev) | Group interactions by gesture; sound is synthesised and off by default |
+| [awwwards.com](https://www.awwwards.com/websites/portfolio/) | One big idea per page, very few colours, a real jury rubric to self-check against. Even winning portfolios score lowest on accessibility (7.0 for Arc's Portfolio), so semantic HTML and focus states are the cheap way to stand out |
+| [uiverse.io](https://uiverse.io) | Small self-contained CSS elements are the right size to adapt, and the creator gets credited |
+| [codrops](https://tympanus.net/codrops/) | Intro and page-transition ideas explained with the reasoning, rebuilt rather than copied |
+| [godly.website](https://godly.website) | A curated gallery to pick a direction from before building anything |
+| [Emil Kowalski's skills](https://github.com/emilkowalski/skills) | Choreography: one lead element, shrinking stagger, one entrance per container |
+
+No code was copied from these sites; each effect is written for this project. Check each library's licence before copying code from it.
+
+## Intro and hero
+
+- **Intro:** a single block changes shape (dot, square, bar, name), then lifts away like a curtain. Click or press Enter to skip. With reduced motion it just fades.
+- **Hero:** the words rise one by one (gaps shrink along the line), the last word gets a block that sweeps in, the intro line and the buttons follow. The "who" line decodes once on load. The main button gives press feedback and the "Say hi" underline draws in from the left on hover. Everything reads its timing from `src/config/intro.js`, so one number moves the whole sequence.
+
+## Page transitions and buttons
+
+- **Changing page** swaps as soon as the next page's code is ready, with a short view transition (old content fades out, new content rises; direction follows forward/back). The loader only appears if loading really takes longer than ~200 ms. Reduced motion or a browser without View Transitions: instant swap. Code: `src/lib/pageTransition.js`, `src/styles/interaction.css`, `goTo` in `src/App.jsx`.
+- **Press feedback** on every main button and link comes from one small module, `src/lib/press.js` (scale 0.96, cards 0.985, 90 ms in, eased back out).
+- **Page-switch buttons** share one look: the hero button, the "See all projects" pill and the navbar pill all use accent border, an arrow that nudges on hover/focus, and the same easing.
+
+## CI/CD
+
+Everything runs on GitHub Actions (`.github/workflows/`). Locally, `npm run check` does what CI does (lint, skin contrast, build).
+
+| Workflow | What it does |
+|---|---|
+| CI | lint + skin contrast + build + route smoke test on every PR and branch |
+| Deploy to GitHub Pages | same checks, then publishes `main`; run it by hand with a commit SHA or tag to roll back |
+| CodeQL | weekly and per-PR code scanning |
+| Dependency review | blocks PRs that add vulnerable packages |
+| Secret scan | gitleaks over the whole history |
+| Workflow lint | actionlint + zizmor on any change to `.github/` |
+| Lighthouse | accessibility and SEO must stay >= 90 on PRs |
+| Release | release-please keeps a release PR open and updates `CHANGELOG.md` from Conventional Commits |
+| Android | debug build when `mobile/android` changes |
+| PR title | titles look like `feat: ...` / `fix: ...` |
+
+Dependabot opens grouped weekly updates for npm and for the actions themselves. All third-party actions are pinned to a commit SHA. Use Conventional Commit messages (`feat:`, `fix:`, `docs:`, `ci:`) so releases are generated correctly. Run `npm run hooks` once per clone to check commit messages locally.
+
+One-time setup in the repo settings: Pages source = GitHub Actions, allow Actions to create pull requests, and import `system/github/main-ruleset.json` (Settings > Rules > Rulesets) to protect `main`.
+
+## Changelog
+
+Per-version changes are in [CHANGELOG.md](./CHANGELOG.md) (generated by release-please). My hand-written design log is in [docs/DEVLOG.md](./docs/DEVLOG.md).

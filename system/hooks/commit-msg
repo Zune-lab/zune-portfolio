@@ -1,0 +1,7 @@
+#!/bin/sh
+# Commit phải theo Conventional Commits để release-please ghi được vào CHANGELOG.md.
+first=$(head -n 1 "$1")
+case "$first" in Merge\ *|Revert\ *|fixup!\ *|squash!\ *) exit 0 ;; esac
+printf '%s\n' "$first" | grep -Eq '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._-]+\))?!?: .+' && exit 0
+echo "Commit message phải dạng 'feat: ...' hoặc 'fix(hero): ...'. Đang là: $first" >&2
+exit 1

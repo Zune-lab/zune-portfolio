@@ -11,7 +11,7 @@ export default function SectionHead({ num, title, level = 2 }) {
     return observeOnce(ref.current, (el) => el.classList.add('is-in'), 0.6);
   }, []);
   return (
-    <div className="flex items-baseline gap-3.5 mb-10">
+    <div className="sec-head flex items-baseline gap-3.5 mb-10">
       <span className="font-mono text-sm" style={{ color: 'var(--amber-dim)' }}>
         {num}
       </span>
