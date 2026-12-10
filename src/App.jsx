@@ -1,5 +1,5 @@
+import DotField from './components/layout/DotField/DotField.jsx';
 import { Suspense, useEffect, useRef, useState } from 'react';
-import Preloader from './components/layout/Preloader/Preloader.jsx';
 import ErrorBoundary from './components/layout/ErrorBoundary.jsx';
 import Loader from './components/layout/Loader/Loader.jsx';
 import Navbar from './components/layout/Navbar/Navbar.jsx';
@@ -264,7 +264,7 @@ export default function App() {
       <SkinFx />
       <Cameo view={view} onNavigate={handleNavigate} onToggleTheme={toggleTheme} onOpenSkins={() => setPaletteOpen(true)} />
       <div ref={glowRef} className="cursor-glow" aria-hidden="true" />
-      <Preloader />
+      
       <Loader show={isLoading} />
       <a
         href="#main"
@@ -300,6 +300,7 @@ export default function App() {
       <Signature />
       <Footer />
       <Ambient />
+      <DotField />
       <BackToTop />
       <Alive />
       <SkinPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />

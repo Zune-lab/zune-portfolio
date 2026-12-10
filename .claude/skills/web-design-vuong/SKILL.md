@@ -104,3 +104,13 @@ Test: if swapping in another name leaves the page just as fitting, it is a templ
 - No border on every link: one soft pill that slides to the hovered/focused link; only the back button is solid.
 - Small icons move one part, only on hover/focus, and stop under reduced motion.
 - Page change: old content leaves fast (140ms), new content rises with slight scale and blur (340ms).
+
+## Interactive backgrounds (searched 2026-12-10)
+- React Bits (reactbits.dev, Backgrounds): Dot Grid (springy, click shockwave), Dot Field (bulge, glow), Ripple Grid, Waves.
+- Aceternity "dot distortion" and 21st.dev dot grids use the same recipe: canvas, push from pointer, spring home.
+- Here: `DotField.jsx`, zune skin only, stops drawing when still, no movement under reduced motion.
+
+## v3 direction (2026-12-10, user gave full authority)
+- One idea: the dot grid. It spells "zune" on arrival, bursts, then stays as the background. Replaces the curtain preloader.
+- Type is the layout: oversized hero, projects as a large index with art revealed on hover.
+- Inspiration checked by search only: supahero.io (curated hero gallery), awwwards big-typography elements. Gallery pages were not opened.

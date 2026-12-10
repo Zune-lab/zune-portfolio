@@ -108,7 +108,7 @@ export default function NewHero() {
               <motion.i className="nh-block" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }}
                 transition={{ delay: start + STEP[i] + 0.2, duration: 0.55, ease: EASE }} />
             )}
-            <motion.span initial={{ y: '110%' }} animate={{ y: 0 }}
+            <motion.span initial={{ y: '150%' }} animate={{ y: 0 }}
               transition={{ delay: start + STEP[i], duration: i === LEAD ? 0.7 : 0.6, ease: EASE }}>
               {w}
             </motion.span>

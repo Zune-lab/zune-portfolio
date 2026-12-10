@@ -115,6 +115,14 @@ No code was copied from these sites; each effect is written for this project. Ch
 - Main buttons: colour spreads from where the pointer enters.
 - All of it respects reduced motion. Research notes: `.claude/skills/web-design-vuong/SKILL.md`.
 
+## Background
+
+The dot grid is a canvas (`src/components/layout/DotField/`): dots move away from the pointer, a click sends a wave, then they spring back.
+
+## Intro and home
+
+On the home page the dots light up as "zune" and burst into the background (any click or key skips). The hero is oversized type and projects are a large index.
+
 ## CI/CD
 
 Everything runs on GitHub Actions (`.github/workflows/`). Locally, `npm run check` does what CI does (lint, skin contrast, build).

@@ -1,0 +1,3 @@
+.dot-field { display: none; position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+:root[data-skin='zune'] .dot-field { display: block; }
+:root[data-skin='zune'] body::before, :root[data-skin='zune'] .cursor-glow, :root[data-skin='zune'] .ambient { display: none; }

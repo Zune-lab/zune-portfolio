@@ -3,5 +3,5 @@
 export const INTRO = {
   hold: 1400, // thời gian tối thiểu preloader ở lại (chữ đã hiện rõ, đủ đọc tên)
   curtain: 650, // tấm màn kéo lên
-  heroStart: 1.25, // giây: chữ hero bắt đầu trồi lên, chồng nhẹ lên đoạn cuối của màn
+  heroStart: 1.55, // giây: chữ hero bắt đầu trồi lên, chồng nhẹ lên đoạn cuối của màn
 };

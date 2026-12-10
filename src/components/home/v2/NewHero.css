@@ -43,3 +43,6 @@
 
 @media (max-width: 640px) { .nh-scroll { display: none; } .nh-hero { padding-bottom: 64px; } }
 @media (prefers-reduced-motion: reduce) { .nh-scroll::after { animation: none; transform: none; opacity: 0.4; } .nh-ghost span::after { transition: none; } }
+
+/* v3: chữ chiếm trọn màn hình */
+.nh-hero h1 { font-size: clamp(58px, 13.5vw, 184px); line-height: 0.86; letter-spacing: -0.06em; }
