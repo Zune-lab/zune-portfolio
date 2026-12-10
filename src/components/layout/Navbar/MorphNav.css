@@ -1,0 +1,19 @@
+.mn { position: sticky; top: 0; z-index: 50; height: var(--nav-h); display: flex; justify-content: center; align-items: flex-start; pointer-events: none; }
+.mn-box { pointer-events: auto; margin-top: 10px; flex: none; overflow: hidden; background: var(--text); color: var(--bg); }
+.mn-bar { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.mn-brand { padding-left: 24px; font: 700 15px var(--display, monospace); white-space: nowrap; }
+.mn-toggle { margin-left: auto; width: 56px; height: 56px; display: grid; place-content: center; gap: 6px; cursor: pointer; }
+.mn-toggle i { display: block; width: 22px; height: 2px; background: currentColor; transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1); }
+.mn-box.is-open .mn-toggle i:first-child { transform: translateY(4px) rotate(45deg); }
+.mn-box.is-open .mn-toggle i:last-child { transform: translateY(-4px) rotate(-45deg); }
+.mn-panel { overflow: hidden; max-height: calc(100dvh - 90px); overflow-y: auto; }
+.mn-links { padding: 4px 24px 16px; }
+.mn-links li { overflow: hidden; }
+.mn-links a { display: block; font: 700 clamp(34px, 8vw, 56px)/1.15 var(--display, sans-serif); transform: translateY(105%); transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1), padding 0.3s; }
+.is-open .mn-links a { transform: none; transition-delay: calc(var(--i) * 40ms + 120ms), 0s; }
+.mn-links a:is(:hover, :focus-visible), .mn-links a[aria-current] { padding-left: 18px; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.mn-sub { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0 24px 16px; font-size: 14px; }
+.mn-sub a:hover { text-decoration: underline; }
+.mn-tools { display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding: 10px 24px 16px; background: var(--bg); color: var(--text); margin: 0 6px 6px; border-radius: 18px; }
+.mn :focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { .mn-links a, .mn-toggle i { transition: none; } }

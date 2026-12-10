@@ -11,30 +11,30 @@
 :root[data-skin='zune'] .nav-link .nav-pill { background: var(--amber); box-shadow: none; }
 :root[data-skin='zune'] .nav-link:is(:hover, :focus-visible) { color: var(--on-amber); }
 
-/* ---- nút chính: màu tràn lên từ đáy, bo tròn rồi phẳng ---- */
-:is(.nh-more, .nh-cta, .hero-link) { position: relative; isolation: isolate; overflow: hidden; }
-:is(.nh-more, .nh-cta, .hero-link)::after {
-  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--text); pointer-events: none;
-  clip-path: circle(0% at 50% 120%); transition: clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+/* ---- nút chính: màu loang từ đúng chỗ con trỏ đi vào, rút về chỗ đi ra (toạ độ do lib/press.js đặt) ---- */
+:is(.nh-more, .nh-cta) { position: relative; isolation: isolate; overflow: hidden; --fill: var(--text); --fill-ink: var(--bg); }
+.nh-more { --fill: var(--amber); --fill-ink: var(--on-amber, var(--bg)); }
+:is(.nh-more, .nh-cta)::after {
+  content: ''; position: absolute; inset: -2px; z-index: -1; background: var(--fill); pointer-events: none;
+  clip-path: circle(0% at var(--fx, 50%) var(--fy, 50%)); transition: clip-path 0.45s var(--ease);
 }
-:is(.nh-more, .nh-cta, .hero-link):focus-visible::after { clip-path: circle(150% at 50% 120%); }
-:is(.nh-more, .nh-cta, .hero-link):focus-visible { color: var(--bg) !important; }
+:is(.nh-more, .nh-cta):focus-visible::after { clip-path: circle(150% at var(--fx, 50%) var(--fy, 50%)); }
+:is(.nh-more, .nh-cta):focus-visible { color: var(--fill-ink); }
 @media (hover: hover) and (pointer: fine) {
-  :is(.nh-more, .nh-cta, .hero-link):hover::after { clip-path: circle(150% at 50% 120%); }
-  :is(.nh-more, .nh-cta, .hero-link):hover { color: var(--bg) !important; }
+  :is(.nh-more, .nh-cta):hover::after { clip-path: circle(150% at var(--fx, 50%) var(--fy, 50%)); }
+  :is(.nh-more, .nh-cta):hover { color: var(--fill-ink); }
 }
-@media (prefers-reduced-motion: reduce) { .nav-roll, :is(.nh-more, .nh-cta, .hero-link)::after { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .nav-roll, :is(.nh-more, .nh-cta)::after { transition: none !important; } }
 
 /* ---- "See all projects": nút chuyển trang dạng pill, mũi tên đẩy nhẹ khi rê/focus (cùng ngôn ngữ với nút View projects) ---- */
 .nh-more {
   display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; margin-top: 24px;
   border: 2px solid var(--amber); border-radius: 99px; color: var(--amber); font-weight: 700; text-decoration: none;
-  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  transition: color 0.25s var(--ease);
 }
 .nh-more svg { flex: none; transition: transform 0.35s var(--ease); }
 .nh-more:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
-  .nh-more:hover { background: var(--amber); color: var(--on-amber, var(--bg)); }
   .nh-more:hover svg { transform: translateX(4px); }
 }
 @media (prefers-reduced-motion: reduce) { .nh-more svg { transition: none; } }

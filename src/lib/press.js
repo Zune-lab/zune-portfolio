@@ -46,3 +46,16 @@ export function startPressFeedback() {
     release();
   };
 }
+
+// Toạ độ con trỏ lúc vào/ra nút, để lớp màu loang từ đúng chỗ đó (styles/interaction.css).
+const aim = (e) => {
+  const el = e.target.closest?.('.nh-more, .nh-cta');
+  if (!el || el.contains(e.relatedTarget)) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--fx', `${e.clientX - r.left}px`);
+  el.style.setProperty('--fy', `${e.clientY - r.top}px`);
+};
+if (typeof document !== 'undefined') {
+  document.addEventListener('pointerover', aim);
+  document.addEventListener('pointerout', aim);
+}

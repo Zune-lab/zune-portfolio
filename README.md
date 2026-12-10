@@ -111,8 +111,8 @@ No code was copied from these sites; each effect is written for this project. Ch
 ## Navigation and motion
 
 - Page change: a five-bar shutter (`src/lib/pageTransition.js`), reversed on the way back.
-- Navbar: one solid pill follows hover/focus, labels roll, icons move.
-- Main buttons: colour floods up from the bottom.
+- Navbar: no button row. One shape morphs: name pill at the top, round toggle after scrolling, large-type panel when opened (`Navbar.jsx`, `MorphNav.css`).
+- Main buttons: colour spreads from where the pointer enters.
 - All of it respects reduced motion. Research notes: `.claude/skills/web-design-vuong/SKILL.md`.
 
 ## CI/CD
