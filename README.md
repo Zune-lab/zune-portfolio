@@ -155,3 +155,14 @@ Quy ước: mỗi lần làm gì hoặc học được gì thì ghi thêm vào �
 
 **Chưa làm**
 - Trang about, lab, terminal, contact và menu điện thoại chưa dựng lại.
+
+### 2026-12-10: about, lab, terminal, contact, menu điện thoại (v9)
+
+**Đã làm**
+- Thẻ about và lab bo tròn; thẻ lab nâng nhẹ và có viền nhấn khi rê hoặc focus.
+- Terminal bo góc, tiêu đề contact lớn hơn, mục trong menu điện thoại cao 48px.
+- Chỉ đổi CSS cho skin `zune`, không đổi cấu trúc hay nội dung.
+
+**Chưa làm**
+- Chưa kiểm tra bằng mắt trên máy tính và điện thoại.
+- Các game bên trong lab giữ nguyên.

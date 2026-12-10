@@ -55,3 +55,15 @@
 :root[data-skin='zune'] .proj-row { min-height: 52px; }
 :root[data-skin='zune'] .proj-row-n { visibility: hidden; }
 :root[data-skin='zune'][data-theme='light'] .proj-row-f { color: var(--text); font-weight: 700; }
+
+/* about, lab, terminal, contact, menu điện thoại: cùng hệ hình khối */
+:root[data-skin='zune'] :is(.ab-card, .lab-card, .terminal-bar + *, .mobile-menu) { border-color: var(--line); }
+:root[data-skin='zune'] .ab-card { border-radius: 18px; box-shadow: 0 0 0 1px var(--line); }
+:root[data-skin='zune'] .lab-card { border-radius: 20px; background: var(--panel); transition: transform 0.2s ease-out, box-shadow 0.2s ease-out; }
+:root[data-skin='zune'] .lab-card:is(:hover, :focus-within) { transform: translateY(-4px); box-shadow: 0 0 0 3px var(--amber); }
+:root[data-skin='zune'] .lab-card-icon { color: var(--amber); }
+:root[data-skin='zune'] :has(> .terminal-bar) { border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+:root[data-skin='zune'] #contact h2 { font-size: clamp(40px, 8vw, 96px); line-height: 1; }
+:root[data-skin='zune'] #contact :is(a, button) { min-height: 44px; }
+:root[data-skin='zune'] .mobile-menu-link { min-height: 48px; display: flex; align-items: center; font: 600 22px var(--display); }
+@media (prefers-reduced-motion: reduce) { :root[data-skin='zune'] .lab-card { transition: none; transform: none !important; } }
