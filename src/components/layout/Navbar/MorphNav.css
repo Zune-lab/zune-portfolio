@@ -1,9 +1,11 @@
-.mn { position: sticky; top: 0; z-index: 50; height: var(--nav-h); display: flex; justify-content: center; align-items: flex-start; pointer-events: none; }
-.mn-box { pointer-events: auto; margin-top: 10px; flex: none; overflow: hidden; background: var(--text); color: var(--bg); }
+.mn { position: sticky; top: 0; z-index: 50; height: var(--nav-h); display: flex; justify-content: flex-end; align-items: flex-start; pointer-events: none; }
+.mn-box { pointer-events: auto; margin-top: 10px; flex: none; overflow: hidden; color: var(--text); border: 1px solid transparent; transition: background-color 0.3s, border-color 0.3s; }
+.mn-box.is-solid { background: var(--panel); border-color: var(--line); }
 .mn-bar { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-.mn-brand { padding-left: 24px; font: 700 15px var(--display, monospace); white-space: nowrap; }
+.mn-brand { padding-left: 4px; font: 700 15px var(--display, monospace); white-space: nowrap; }
 .mn-toggle { margin-left: auto; width: 56px; height: 56px; display: grid; place-content: center; gap: 6px; cursor: pointer; }
 .mn-toggle i { display: block; width: 22px; height: 2px; background: currentColor; transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1); }
+.mn-box.is-solid .mn-brand { padding-left: 24px; }
 .mn-box.is-open .mn-toggle i:first-child { transform: translateY(4px) rotate(45deg); }
 .mn-box.is-open .mn-toggle i:last-child { transform: translateY(-4px) rotate(-45deg); }
 .mn-panel { overflow: hidden; max-height: calc(100dvh - 90px); overflow-y: auto; }
@@ -14,6 +16,14 @@
 .mn-links a:is(:hover, :focus-visible), .mn-links a[aria-current] { padding-left: 18px; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
 .mn-sub { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0 24px 16px; font-size: 14px; }
 .mn-sub a:hover { text-decoration: underline; }
-.mn-tools { display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding: 10px 24px 16px; background: var(--bg); color: var(--text); margin: 0 6px 6px; border-radius: 18px; }
+.mn-tools { display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding: 10px 24px 16px; background: var(--inset); margin: 0 6px 6px; border-radius: 18px; }
 .mn :focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; }
 @media (prefers-reduced-motion: reduce) { .mn-links a, .mn-toggle i { transition: none; } }
+
+/* menu mở: bảng lớn, mỗi mục một hàng có số thứ tự, rê vào thì các mục khác mờ đi */
+.mn-links { counter-reset: mn; }
+.mn-links li { counter-increment: mn; border-top: 1px solid var(--line); }
+.mn-links a { display: flex; align-items: baseline; justify-content: space-between; font-size: clamp(36px, 8vh, 84px); line-height: 1.2; text-decoration: none !important; transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1), padding 0.3s, opacity 0.3s; }
+.mn-links a::after { content: '0' counter(mn); font-size: 13px; color: var(--muted, inherit); }
+.mn-links a[aria-current] { color: var(--amber); }
+.mn-links:has(a:hover) a:not(:hover) { opacity: 0.3; }

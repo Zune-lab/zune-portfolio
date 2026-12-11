@@ -15,19 +15,10 @@ export default function DotField() {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     let dots = [], waves = [], frame = 0, base = '', hot = '';
     const mouse = { x: -999, y: -999 };
-    // intro: các chấm sáng thành chữ "zune" rồi một sóng thổi tan về nền. Chỉ ở trang chủ skin zune; bấm/gõ phím là bỏ qua.
-    let intro = !still.matches && root.dataset.skin === 'zune' && location.pathname === import.meta.env.BASE_URL ? performance.now() : 0;
-    const endIntro = () => {
-      if (!intro) return;
-      intro = 0;
-      waves.push({ x: window.innerWidth / 2, y: window.innerHeight / 2, t: performance.now() });
-      wake();
-    };
 
     const draw = (now) => {
       frame = 0;
       let moving = false;
-      if (intro && now - intro > 1500) endIntro();
       waves = waves.filter((w) => now - w.t < 900);
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       for (const d of dots) {
@@ -45,15 +36,14 @@ export default function DotField() {
           d.ox += d.vx; d.oy += d.vy;
           if (Math.abs(d.vx) + Math.abs(d.vy) > 0.03) moving = true;
         }
-        const on = intro && d.lit && now - intro > (d.x / window.innerWidth) * 600;
-        const glow = on ? 1 : Math.min(1, near + Math.hypot(d.ox, d.oy) / 18);
+        const glow = Math.min(1, near + Math.hypot(d.ox, d.oy) / 18);
         ctx.globalAlpha = 0.16 + glow * 0.8;
         ctx.fillStyle = glow > 0.12 ? hot : base;
         ctx.beginPath();
-        ctx.arc(d.x + d.ox, d.y + d.oy, on ? 7 : 1.2 + glow * 1.8, 0, Math.PI * 2);
+        ctx.arc(d.x + d.ox, d.y + d.oy, 1.2 + glow * 1.8, 0, Math.PI * 2);
         ctx.fill();
       }
-      if (moving || waves.length || intro) wake();
+      if (moving || waves.length) wake();
     };
     const wake = () => { if (!frame) frame = requestAnimationFrame(draw); };
 
@@ -69,26 +59,16 @@ export default function DotField() {
       ctx.setTransform(k, 0, 0, k, 0, 0);
       dots = [];
       for (let y = GAP / 2; y < h; y += GAP) for (let x = GAP / 2; x < w; x += GAP) dots.push({ x, y, ox: 0, oy: 0, vx: 0, vy: 0 });
-      if (intro) {
-        const t = document.createElement('canvas');
-        t.width = w; t.height = h;
-        const c = t.getContext('2d', { willReadFrequently: true });
-        c.font = `900 ${Math.min(w * 0.4, 360)}px system-ui, sans-serif`;
-        c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText('zune', w / 2, h / 2);
-        const a = c.getImageData(0, 0, w, h).data;
-        for (const p of dots) p.lit = a[(Math.floor(p.y) * w + Math.floor(p.x)) * 4 + 3] > 128;
-      }
       wake();
     };
     const move = (e) => { mouse.x = e.clientX; mouse.y = e.clientY; wake(); };
     const leave = () => { mouse.x = mouse.y = -999; wake(); };
-    const down = (e) => { endIntro(); if (!still.matches) { waves.push({ x: e.clientX, y: e.clientY, t: performance.now() }); wake(); } };
+    const down = (e) => { if (!still.matches) { waves.push({ x: e.clientX, y: e.clientY, t: performance.now() }); wake(); } };
 
     const watch = new MutationObserver(colors);
     watch.observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-skin'] });
     colors(); size();
-    const events = [['resize', size], ['pointermove', move], ['pointerdown', down], ['pointerup', (e) => e.pointerType !== 'mouse' && leave()], ['pointercancel', leave], ['blur', leave], ['keydown', endIntro]];
+    const events = [['resize', size], ['pointermove', move], ['pointerdown', down], ['pointerup', (e) => e.pointerType !== 'mouse' && leave()], ['pointercancel', leave], ['blur', leave]];
     events.forEach(([n, f]) => window.addEventListener(n, f, { passive: true }));
     document.addEventListener('mouseleave', leave);
     return () => {

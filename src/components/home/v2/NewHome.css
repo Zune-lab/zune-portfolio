@@ -27,3 +27,7 @@
   .nh-card:is(:hover, :focus-within) h3 { transform: translateX(20px); }
 }
 @media (prefers-reduced-motion: reduce) { .nh-card h3, .nh-card > .nh-art { transition: none; } }
+@media (min-width: 800px) and (hover: hover) {
+  .nh-card > .nh-art { opacity: 0; transition: clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.2s; }
+  .nh-card:is(:hover, :focus-within) > .nh-art { opacity: 1; }
+}

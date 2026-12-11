@@ -1,0 +1,5 @@
+.intro { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: var(--bg); color: var(--text); animation: intro-lift 0.75s cubic-bezier(0.76, 0, 0.24, 1) 1.3s forwards; }
+.intro p { margin: 0; font: 800 clamp(56px, 14vw, 200px)/1.1 var(--display, var(--f-mono)); letter-spacing: -0.04em; }
+/* mép dưới cong khi kéo lên */
+.intro::after { content: ''; position: absolute; top: 100%; left: -10%; width: 120%; height: 18vh; margin-top: -1px; background: var(--bg); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+@keyframes intro-lift { to { transform: translateY(calc(-100% - 18vh)); } }

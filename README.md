@@ -110,7 +110,7 @@ No code was copied from these sites; each effect is written for this project. Ch
 
 ## Navigation and motion
 
-- Page change: a five-bar shutter (`src/lib/pageTransition.js`), reversed on the way back.
+- Page change: a curved sheet with the target name (`src/lib/pageTransition.js`), reversed on the way back.
 - Navbar: no button row. One shape morphs: name pill at the top, round toggle after scrolling, large-type panel when opened (`Navbar.jsx`, `MorphNav.css`).
 - Main buttons: colour spreads from where the pointer enters.
 - All of it respects reduced motion. Research notes: `.claude/skills/web-design-vuong/SKILL.md`.
@@ -121,7 +121,11 @@ The dot grid is a canvas (`src/components/layout/DotField/`): dots move away fro
 
 ## Intro and home
 
-On the home page the dots light up as "zune" and burst into the background (any click or key skips). The hero is oversized type and projects are a large index.
+On the home page the name rises in large type, then lifts away (click or key skips). The hero is oversized type and projects are a large index.
+
+## Credits
+
+`src/components/ui/TextRoll.jsx` is ported from [motion-primitives](https://github.com/ibelick/motion-primitives) (MIT).
 
 ## CI/CD
 

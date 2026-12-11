@@ -1,3 +1,4 @@
+import Intro from './components/layout/Intro/Intro.jsx';
 import DotField from './components/layout/DotField/DotField.jsx';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import ErrorBoundary from './components/layout/ErrorBoundary.jsx';
@@ -243,7 +244,7 @@ export default function App() {
       };
       // đổi mục trong cùng trang thì giữ nguyên (không mờ cả trang); chuyển sang trang khác thì có view transition
       if (sameTab) apply();
-      else pageTransition(apply, dir);
+      else pageTransition(apply, dir, nextView.split('/')[0]);
       emitReaction('navigate', nextView);
     };
 
@@ -301,6 +302,7 @@ export default function App() {
       <Footer />
       <Ambient />
       <DotField />
+      <Intro />
       <BackToTop />
       <Alive />
       <SkinPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />

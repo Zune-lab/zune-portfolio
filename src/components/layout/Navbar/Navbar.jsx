@@ -9,6 +9,8 @@ import { site } from '../../../config/site.js';
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import './MorphNav.css';
+import TextRoll from '../../ui/TextRoll.jsx';
+import { WRAP } from '../../../config/ui.js';
 
 // Không còn hàng nút: một khối duy nhất đổi hình. Đầu trang = viên có tên; cuộn xuống = nút tròn; bấm = bảng chữ lớn.
 // ngăn xếp các "view" đã ghé qua, chỉ để phục vụ nút back (cd .. / mũi tên
@@ -63,6 +65,8 @@ export default function Navbar({ theme, onToggleTheme, onOpenSkins, view, onNavi
   const [open, setOpen] = useState(false);
   const [small, setSmall] = useState(false);
   const calm = useReducedMotion();
+  const [roll, setRoll] = useState({});
+  const replay = (key) => setRoll((r) => ({ ...r, [key]: (r[key] || 0) + 1 }));
   const box = useRef(null);
   const toggle = useRef(null);
   const page = PAGES.find((p) => p.id === top);
@@ -97,12 +101,12 @@ export default function Navbar({ theme, onToggleTheme, onOpenSkins, view, onNavi
       run: () => (inTab ? onNavigate('home', CONTACT.href) : scrollToAnchor(CONTACT.href)) },
   ];
   const mini = small && !open;
-  const width = open ? Math.min(560, window.innerWidth - 24) : mini ? 56 : 264;
+  const width = mini ? 56 : '100%';
 
   return (
     <>
-      <nav className="mn" aria-label="Main">
-        <motion.div ref={box} className={`mn-box ${open ? 'is-open' : ''}`} initial={false}
+      <nav className={`${WRAP} mn`} aria-label="Main">
+        <motion.div ref={box} className={`mn-box ${open ? 'is-open' : ''} ${small || open ? 'is-solid' : ''}`} initial={false}
           animate={{ width, borderRadius: open ? 24 : 28 }}
           transition={calm ? { duration: 0 } : { duration: 0.5, ease: [0.7, 0, 0.2, 1] }}>
           <div className="mn-bar">
@@ -117,7 +121,10 @@ export default function Navbar({ theme, onToggleTheme, onOpenSkins, view, onNavi
             <ul className="mn-links">
               {links.map((l, i) => (
                 <li key={l.key} style={{ '--i': i }}>
-                  <a href={l.href} onClick={go(l.run)} aria-current={(l.key === top) ? 'page' : undefined}>{l.label}</a>
+                  <a href={l.href} onClick={go(l.run)} aria-current={(l.key === top) ? 'page' : undefined}
+                    onPointerEnter={() => replay(l.key)} onFocus={() => replay(l.key)}>
+                    {roll[l.key] && !calm ? <TextRoll key={roll[l.key]}>{l.label}</TextRoll> : l.label}
+                  </a>
                 </li>
               ))}
             </ul>

@@ -111,6 +111,18 @@ Test: if swapping in another name leaves the page just as fitting, it is a templ
 - Here: `DotField.jsx`, zune skin only, stops drawing when still, no movement under reduced motion.
 
 ## v3 direction (2026-12-10, user gave full authority)
-- One idea: the dot grid. It spells "zune" on arrival, bursts, then stays as the background. Replaces the curtain preloader.
+- One idea: the dot grid. It stays as the background. The user found a dot-matrix intro ugly: the intro is large display type that rises, then lifts. Nav must share the page colours (no cream blob). Replaces the curtain preloader.
 - Type is the layout: oversized hero, projects as a large index with art revealed on hover.
 - Inspiration checked by search only: supahero.io (curated hero gallery), awwwards big-typography elements. Gallery pages were not opened.
+
+## Intro, menu, page change v4 (replaces the shutter bars)
+- TextRoll copied from motion-primitives (MIT, license kept in `src/components/ui/`). Check a repo license before copying; a credit alone is not enough.
+- Intro: name rolls in 3D, sheet lifts with a curved edge. Page change: curved accent sheet carrying the target name. Menu: wide numbered list, letters roll on hover.
+
+## Techniques learned in this redesign
+- Pointer-origin fill: set `--fx`/`--fy` on pointerover/out, animate `clip-path: circle()` on one layer.
+- Interactive dot grid: canvas, repel + spring (`v = (v + force - offset*0.06) * 0.86`), stop the frame loop when still.
+- Morph menu: animate width and height of one box; set `inert` on the closed panel; close on Escape and outside click.
+- Curved sheet: oversized pseudo-element with elliptical border-radius above and below a full-screen layer.
+- Verify hover and menu states with Playwright screenshots, not only lint and build.
+- Commit new files with `git add -A`; `git commit -a` skips them (it once shipped a patch without its CSS).

@@ -1,8 +1,12 @@
 /* Chuyển trang + nút chuyển trang. Chỉ animate transform/opacity; một easing chung với phần còn lại (--ease). */
 
-/* ---- chuyển trang "cửa chớp" (lib/pageTransition.js) ---- */
-.pt-curtain { position: fixed; inset: 0; z-index: 9999; display: grid; grid-template-columns: repeat(5, 1fr); overflow: hidden; }
-.pt-curtain i { background: var(--amber); margin-right: -1px; transform: translateY(101%); }
+/* ---- chuyển trang: tấm mép cong (lib/pageTransition.js) ---- */
+.pt-curtain { position: fixed; inset: 0; z-index: 9999; overflow: hidden; }
+.pt-curtain > div { position: absolute; inset: 0; display: grid; place-items: center; background: var(--amber); color: var(--on-amber, #111); transform: translateY(130%); }
+.pt-curtain > div::before, .pt-curtain > div::after { content: ''; position: absolute; left: -10%; width: 120%; height: 18vh; background: inherit; }
+.pt-curtain > div::before { bottom: calc(100% - 1px); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.pt-curtain > div::after { top: calc(100% - 1px); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.pt-curtain p { margin: 0; font: 800 clamp(48px, 11vw, 150px)/1 var(--display, var(--f-mono)); letter-spacing: -0.04em; }
 
 /* ---- navbar: chữ lăn khi rê/focus ---- */
 :root[data-skin='zune'] .nav-link-text { display: inline-block; overflow: hidden; height: 1.5em; line-height: 1.5em; vertical-align: middle; }
