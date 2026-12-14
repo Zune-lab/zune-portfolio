@@ -27,3 +27,19 @@
 .mn-links a::after { content: '0' counter(mn); font-size: 13px; color: var(--muted, inherit); }
 .mn-links a[aria-current] { color: var(--amber); }
 .mn-links:has(a:hover) a:not(:hover) { opacity: 0.3; }
+
+/* khối nền trượt theo mục đang rê; li không cắt tràn nữa nên chữ hiện bằng mờ + trượt */
+.mn-links { isolation: isolate; }
+.mn-links li { position: relative; overflow: visible; }
+.mn-hl { position: absolute; inset: 3px -12px; z-index: -1; border-radius: 14px; background: var(--amber); }
+.mn-links a { opacity: 0; transform: translateY(40%); }
+.is-open .mn-links a { opacity: 1; }
+.mn-links:has(a:hover) a:not(:hover) { opacity: 0.4; }
+.mn-links a:is(:hover, :focus-visible) { color: var(--on-amber, #111); outline: none; }
+.mn-links a:is(:hover, :focus-visible)::after { color: inherit; }
+.mn-toggle:hover i:last-child { transform: scaleX(0.6); }
+.mn-box.is-open .mn-toggle:hover i:last-child { transform: translateY(-4px) rotate(-45deg); }
+/* navbar trượt xuống khi màn intro bắt đầu kéo */
+.mn-box { transition: background-color 0.3s, border-color 0.3s, translate 0.6s cubic-bezier(0.7, 0, 0.2, 1) 0.35s; }
+html[data-intro] .mn-box { translate: 0 -150%; }
+.mn-links:has(a:hover) a { transition-delay: 0s; }

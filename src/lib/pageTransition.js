@@ -27,8 +27,15 @@ export function pageTransition(update, dir = 'forward', label = '') {
     { duration, delay, easing: EASE, fill: 'both' },
   ).finished;
   const run = (from, to) => Promise.all([move(sheet, from, to, 520), move(word, from / 2, to / 2, 600)]);
+  // mép cong căng phẳng khi tấm tới nơi, rồi lại võng khi rời đi
+  const [lead, tail] = dir === 'back' ? ['::after', '::before'] : ['::before', '::after'];
+  const bend = (pseudoElement, from, to) => sheet.animate(
+    [{ transform: `scaleY(${from})` }, { transform: `scaleY(${to})` }],
+    { pseudoElement, duration: 520, easing: EASE, fill: 'both' },
+  );
   const swap = () => { const next = pending; pending = null; if (next) flushSync(next); };
 
-  run(130, 0).then(swap).then(() => run(0, -130)).catch(swap).finally(() => curtain.remove());
+  bend(lead, 1, 0);
+  run(130, 0).then(swap).then(() => { bend(tail, 0, 1); return run(0, -130); }).catch(swap).finally(() => curtain.remove());
   return undefined;
 }

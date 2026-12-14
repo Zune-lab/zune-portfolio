@@ -42,3 +42,7 @@
   .nh-more:hover svg { transform: translateX(4px); }
 }
 @media (prefers-reduced-motion: reduce) { .nh-more svg { transition: none; } }
+
+/* mép cong của tấm chuyển trang co giãn từ phía dính vào tấm */
+.pt-curtain > div::before { transform-origin: bottom; }
+.pt-curtain > div::after { transform-origin: top; }

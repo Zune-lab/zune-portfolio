@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { site } from '../../../config/site.js';
-import { INTRO } from '../../../config/intro.js';
+import { useLifted } from '../../../lib/intro.js';
 import { WRAP } from '../../../config/ui.js';
 import './NewHero.css';
 
@@ -20,7 +20,7 @@ function useScrambleOnce(final, delayMs) {
   const calm = useReducedMotion();
   const [text, setText] = useState(calm ? final : '');
   useEffect(() => {
-    if (calm) return undefined;
+    if (calm || delayMs === null) return undefined;
     let raf = 0;
     const timer = setTimeout(() => {
       const t0 = performance.now();
@@ -65,8 +65,9 @@ function Magnetic({ children, ...rest }) {
 }
 
 export default function NewHero() {
-  const start = INTRO.heroStart;
-  const who = useScrambleOnce(`${site.realName}, ${site.role}`, (start - 0.1) * 1000);
+  const ready = useLifted(); // chờ màn intro kéo; quay về home thì true sẵn
+  const start = 0.3;
+  const who = useScrambleOnce(`${site.realName}, ${site.role}`, ready ? (start - 0.1) * 1000 : null);
   const rootRef = useRef(null);
   const glowRef = useRef(null);
 
@@ -105,10 +106,10 @@ export default function NewHero() {
         {WORDS.map((w, i) => (
           <span key={w} className={`nh-mask${i === LEAD ? ' nh-lead' : ''}`} aria-hidden="true">
             {i === LEAD && (
-              <motion.i className="nh-block" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }}
+              <motion.i className="nh-block" initial={{ scaleX: 0 }} animate={{ scaleX: ready ? 1 : 0 }}
                 transition={{ delay: start + STEP[i] + 0.2, duration: 0.55, ease: EASE }} />
             )}
-            <motion.span initial={{ y: '150%' }} animate={{ y: 0 }}
+            <motion.span initial={{ y: '150%' }} animate={{ y: ready ? 0 : '110%' }}
               transition={{ delay: start + STEP[i], duration: i === LEAD ? 0.7 : 0.6, ease: EASE }}>
               {w}
             </motion.span>
@@ -116,18 +117,18 @@ export default function NewHero() {
         ))}
       </h1>
 
-      <motion.p className="nh-intro" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
+      <motion.p className="nh-intro" initial={{ opacity: 0, y: 12 }} animate={ready ? { opacity: 1, y: 0 } : {}}
         transition={{ delay: start + 0.45, duration: 0.5, ease: EASE }}>
         {site.content.heroIntro}
       </motion.p>
 
-      <motion.div className="nh-actions" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+      <motion.div className="nh-actions" initial={{ opacity: 0, y: 8 }} animate={ready ? { opacity: 1, y: 0 } : {}}
         transition={{ delay: start + 0.6, duration: 0.5, ease: EASE }}>
         <Magnetic href="#featured" onClick={toWork}>View projects</Magnetic>
         <a className="nh-ghost" href="#contact"><span>Say hi</span></a>
       </motion.div>
 
-      <motion.span className="nh-scroll" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+      <motion.span className="nh-scroll" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: ready ? 1 : 0 }}
         transition={{ delay: start + 1.1, duration: 0.6 }} />
     </header>
   );

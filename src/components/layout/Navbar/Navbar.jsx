@@ -66,6 +66,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenSkins, view, onNavi
   const [small, setSmall] = useState(false);
   const calm = useReducedMotion();
   const [roll, setRoll] = useState({});
+  const [hl, setHl] = useState(null); // mục đang được rê/focus
   const replay = (key) => setRoll((r) => ({ ...r, [key]: (r[key] || 0) + 1 }));
   const box = useRef(null);
   const toggle = useRef(null);
@@ -110,7 +111,11 @@ export default function Navbar({ theme, onToggleTheme, onOpenSkins, view, onNavi
           animate={{ width, borderRadius: open ? 24 : 28 }}
           transition={calm ? { duration: 0 } : { duration: 0.5, ease: [0.7, 0, 0.2, 1] }}>
           <div className="mn-bar">
-            {!mini && <a className="mn-brand" href={pathOf('home')} onClick={go(goHome)}>{site.handle}</a>}
+            {!mini && (
+              <a className="mn-brand" href={pathOf('home')} onClick={go(goHome)} onPointerEnter={() => replay('brand')}>
+                {roll.brand && !calm ? <TextRoll key={roll.brand}>{site.handle}</TextRoll> : site.handle}
+              </a>
+            )}
             <button ref={toggle} type="button" className="mn-toggle" aria-expanded={open}
               aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen((o) => !o)}>
               <i /><i />
@@ -118,11 +123,17 @@ export default function Navbar({ theme, onToggleTheme, onOpenSkins, view, onNavi
           </div>
           <motion.div className="mn-panel" initial={false} animate={{ height: open ? 'auto' : 0 }} inert={!open}
             transition={calm ? { duration: 0 } : { duration: 0.5, ease: [0.7, 0, 0.2, 1] }}>
-            <ul className="mn-links">
+            <ul className="mn-links" onPointerLeave={() => setHl(null)} onBlur={() => setHl(null)}>
               {links.map((l, i) => (
                 <li key={l.key} style={{ '--i': i }}>
+                  {/* khối nền trượt: chuyển từ motion-primitives "AnimatedBackground" (MIT, (c) 2024 ibelick, ../../ui/motion-primitives.LICENSE) */}
+                  {open && hl === l.key && (
+                    <motion.span layoutId="mn-hl" className="mn-hl" aria-hidden="true"
+                      transition={calm ? { duration: 0 } : { type: 'spring', bounce: 0.15, duration: 0.45 }} />
+                  )}
                   <a href={l.href} onClick={go(l.run)} aria-current={(l.key === top) ? 'page' : undefined}
-                    onPointerEnter={() => replay(l.key)} onFocus={() => replay(l.key)}>
+                    onPointerEnter={() => { setHl(l.key); replay(l.key); }}
+                    onFocus={() => { setHl(l.key); replay(l.key); }}>
                     {roll[l.key] && !calm ? <TextRoll key={roll[l.key]}>{l.label}</TextRoll> : l.label}
                   </a>
                 </li>
