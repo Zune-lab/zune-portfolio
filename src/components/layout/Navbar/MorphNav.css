@@ -43,3 +43,6 @@
 .mn-box { transition: background-color 0.3s, border-color 0.3s, translate 0.6s cubic-bezier(0.7, 0, 0.2, 1) 0.35s; }
 html[data-intro] .mn-box { translate: 0 -150%; }
 .mn-links:has(a:hover) a { transition-delay: 0s; }
+
+/* mục anchor đang đọc (scroll-spy, lib/useScrollSpy.js) */
+.mn-sub a[aria-current] { color: var(--amber); text-decoration: underline; text-underline-offset: 4px; }

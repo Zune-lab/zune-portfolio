@@ -35,6 +35,8 @@ You may not present this content as your own.
   [uiverse.io](https://uiverse.io) (flashlight switch, contact button,
   back-to-top button, scroll arrow, loader, signature card, copy-email button). Credit to their
   original authors; check each element's page on Uiverse for its author and terms.
+- Agent skills under `.claude/skills/`: `impeccable` by Paul Bakaus (Apache-2.0, https://github.com/pbakaus/impeccable)
+  and `unslop` by Damir Sokolovsky (CC BY 4.0, https://github.com/heydamir/unslop). They are development aids, not part of the shipped site.
 - Fonts (JetBrains Mono, Inter, Silkscreen) are loaded from Google Fonts under
   the SIL Open Font License.
 - Built with React, Vite and Tailwind CSS (all MIT-licensed).

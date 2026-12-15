@@ -5,3 +5,6 @@ dist/
 Zune-lab/
 *.patch
 .lighthouseci/
+# skill nặng / dữ liệu của bên thứ ba: giữ ở máy (hoặc ~/.claude/skills), không đưa lên repo
+.claude/skills/logo-design/
+.claude/skills/ui-ux-pro-max/

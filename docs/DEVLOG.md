@@ -3,6 +3,15 @@
 Ghi chép tay: làm gì, học được gì, còn thiếu gì. Danh sách thay đổi theo phiên bản nằm ở [CHANGELOG.md](../CHANGELOG.md).
 Các số v1, v2... ở đây là lượt thiết kế, không phải số phiên bản phát hành.
 
+## 2026-12-15: skill thiết kế và scroll-spy cho navbar
+
+**Đã làm**
+- Thêm skill `impeccable` và `unslop` vào `.claude/skills/` (có credit ở NOTICE.md). `logo-design` (14MB, kèm hơn 1.400 logo thương hiệu) và `ui-ux-pro-max` giữ ở máy, đã vào `.gitignore`.
+- Navbar morph: mục đang đọc có `aria-current="location"` (về home: contact.sh; trong trang con: các mục about.js / log.sh / skills.js), tô màu nhấn trong bảng menu.
+
+**Chưa làm**
+- Chưa xem bằng mắt (máy chủ build không có trình duyệt); `npm run check` qua.
+
 ## 2026-12-10: navbar và chuyển trang
 
 **Đã làm**

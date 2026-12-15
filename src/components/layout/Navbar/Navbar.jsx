@@ -11,6 +11,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import './MorphNav.css';
 import TextRoll from '../../ui/TextRoll.jsx';
 import { WRAP } from '../../../config/ui.js';
+import useScrollSpy from '../../../lib/useScrollSpy.js';
 
 // Không còn hàng nút: một khối duy nhất đổi hình. Đầu trang = viên có tên; cuộn xuống = nút tròn; bấm = bảng chữ lớn.
 // ngăn xếp các "view" đã ghé qua, chỉ để phục vụ nút back (cd .. / mũi tên
@@ -71,6 +72,9 @@ export default function Navbar({ theme, onToggleTheme, onOpenSkins, view, onNavi
   const box = useRef(null);
   const toggle = useRef(null);
   const page = PAGES.find((p) => p.id === top);
+  // "bạn đang ở đây": mục anchor của trang con (about.js / log.sh / skills.js), hoặc contact.sh khi đứng ở home và đã cuộn tới
+  const spyIds = inTab ? (page?.sub || []).filter((s) => s.href?.startsWith('#')).map((s) => s.href.slice(1)) : [CONTACT.id];
+  const here = useScrollSpy(spyIds, `${view}|${spyIds.join(',')}`);
 
   useEffect(() => setOpen(false), [view]);
   useEffect(() => {
@@ -131,7 +135,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenSkins, view, onNavi
                     <motion.span layoutId="mn-hl" className="mn-hl" aria-hidden="true"
                       transition={calm ? { duration: 0 } : { type: 'spring', bounce: 0.15, duration: 0.45 }} />
                   )}
-                  <a href={l.href} onClick={go(l.run)} aria-current={(l.key === top) ? 'page' : undefined}
+                  <a href={l.href} onClick={go(l.run)} aria-current={l.key === top ? 'page' : (l.key === 'contact' && here === CONTACT.id ? 'location' : undefined)}
                     onPointerEnter={() => { setHl(l.key); replay(l.key); }}
                     onFocus={() => { setHl(l.key); replay(l.key); }}>
                     {roll[l.key] && !calm ? <TextRoll key={roll[l.key]}>{l.label}</TextRoll> : l.label}
@@ -142,7 +146,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenSkins, view, onNavi
             {page?.sub?.length > 0 && (
               <div className="mn-sub">
                 {page.sub.map((s) => (
-                  <a key={s.href} href={s.href} onClick={go(() => (s.view ? onNavigate(s.view) : scrollToAnchor(s.href)))}>{s.label}</a>
+                  <a key={s.href} href={s.href} aria-current={here && s.href === `#${here}` ? 'location' : undefined} onClick={go(() => (s.view ? onNavigate(s.view) : scrollToAnchor(s.href)))}>{s.label}</a>
                 ))}
               </div>
             )}
